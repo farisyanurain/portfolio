@@ -1,4 +1,4 @@
-# Portfolio — Farisya Nur'Ain
+# Farisya Nur'Ain — Digital Portfolio
 
 A personal portfolio website showcasing Farisya's background, academic work, projects, experience, and contact information.
 
