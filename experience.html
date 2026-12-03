@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience · Farisya Nur'Ain</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  
+  
+</head>
+
+<body class="bg-midnight text-white font-sans antialiased selection:bg-sakura selection:text-white overflow-x-hidden flex min-h-screen flex-col relative">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-sakura focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+    href="#main-content">Skip to main content</a>
+
+  <!-- Ambient Sakura Petals Canvas -->
+  <canvas id="sakura-canvas" class="pointer-events-none fixed inset-0 z-10 opacity-75" aria-hidden="true"></canvas>
+
+  <!-- Ambient Neon Radial Glows -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-28 right-10 h-[28rem] w-[28rem] rounded-full bg-sakura/20 blur-[120px] animate-glow"></div>
+    <div class="absolute top-1/2 -left-32 h-[26rem] w-[26rem] rounded-full bg-rose-600/15 blur-[120px]"></div>
+    <div class="absolute bottom-10 right-1/4 h-[22rem] w-[22rem] rounded-full bg-fuchsia-600/15 blur-[110px]"></div>
+  </div>
+
+  <!-- Floating Pill Navbar -->
+  <header class="sticky top-4 z-40 px-4 sm:px-6">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full bg-sakuraSoft/95 px-5 sm:px-7 text-midnight shadow-xl shadow-sakura/20 backdrop-blur-md">
+      <a href="index.html" class="font-display text-base sm:text-lg font-extrabold tracking-wider text-roseGlow">
+        FARISYA
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:block">
+        <ul class="flex items-center gap-6 font-mono text-xs font-semibold uppercase tracking-wider text-midnight/80">
+          <li><a href="index.html" class="hover:text-roseGlow transition-colors">Home</a></li>
+          <li><a href="about.html" class="hover:text-roseGlow transition-colors">About</a></li>
+          <li><a href="academics.html" class="hover:text-roseGlow transition-colors">Academics</a></li>
+          <li><a href="works.html" class="hover:text-roseGlow transition-colors">Projects</a></li>
+          <li><a href="experience.html" class="text-roseGlow border-b-2 border-roseGlow pb-0.5">Experience</a></li>
+          <li><a href="contact.html" class="hover:text-roseGlow transition-colors">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="contact.html"
+          class="rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 sm:px-5 py-2 text-xs font-bold text-white shadow-md shadow-roseGlow/40 transition hover:scale-105">
+          Hire Me
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"
+          class="md:hidden rounded-full bg-midnight/10 px-3 py-1.5 font-mono text-xs font-bold text-midnight">
+          &#9776;
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobile-nav" class="hidden md:hidden mx-auto mt-2 max-w-5xl rounded-3xl border border-sakura/30 bg-navyCard/95 p-5 backdrop-blur-xl shadow-2xl">
+      <ul class="flex flex-col gap-3.5 font-mono text-sm">
+        <li><a href="index.html" class="block text-slate-300 hover:text-sakura">01. Home</a></li>
+        <li><a href="about.html" class="block text-slate-300 hover:text-sakura">02. About Me</a></li>
+        <li><a href="academics.html" class="block text-slate-300 hover:text-sakura">03. Academics</a></li>
+        <li><a href="works.html" class="block text-slate-300 hover:text-sakura">04. Projects</a></li>
+        <li><a href="experience.html" class="block text-sakura font-bold">05. Experience</a></li>
+        <li><a href="contact.html" class="block text-slate-300 hover:text-sakura">06. Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="flex-1 relative z-20">
+
+    <!-- 1. CHAPTER HEADER -->
+    <section class="mx-auto max-w-6xl px-6 pt-10 pb-16 sm:pt-14">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 font-mono text-xs text-slate-400">
+        <span>05 / EXPERIENCE — JOBS, INTERNSHIPS &amp; LEADERSHIP</span>
+        <span class="text-sakura">PAGE 5 OF 6</span>
+      </div>
+
+      <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-sakura">CAREER &amp; PRACTICAL ROLES</span>
+          <h1 class="mt-2 font-display text-3xl sm:text-5xl font-bold">
+            🌸 Work <span class="text-sakura neon-text">Experience</span> 🌸
+          </h1>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+            My hands-on industry training, freelance software &amp; UI/UX client jobs, and campus technical leadership roles across Kedah, Terengganu, and Melaka.
+          </p>
+        </div>
+
+        <!-- Role Filter Pills -->
+        <div class="flex flex-wrap gap-2 font-mono text-xs" role="group" aria-label="Filter experience">
+          <button type="button" data-exp-filter="all"
+            class="exp-filter-btn cursor-pointer rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-2 font-bold text-white shadow shadow-roseGlow/30 transition">
+            All Roles (5)
+          </button>
+          <button type="button" data-exp-filter="industry"
+            class="exp-filter-btn cursor-pointer rounded-full border border-sakura/40 bg-navyCard px-4 py-2 text-sakuraSoft hover:border-sakura hover:text-white transition">
+            Industry &amp; Intern
+          </button>
+          <button type="button" data-exp-filter="freelance"
+            class="exp-filter-btn cursor-pointer rounded-full border border-sakura/40 bg-navyCard px-4 py-2 text-sakuraSoft hover:border-sakura hover:text-white transition">
+            Freelance Jobs
+          </button>
+          <button type="button" data-exp-filter="leadership"
+            class="exp-filter-btn cursor-pointer rounded-full border border-sakura/40 bg-navyCard px-4 py-2 text-sakuraSoft hover:border-sakura hover:text-white transition">
+            Leadership
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. EXPERIENCE TIMELINE CARDS -->
+      <div class="relative space-y-6 before:absolute before:top-3 before:bottom-3 before:left-4 sm:before:left-6 before:w-0.5 before:bg-gradient-to-b before:from-sakura before:via-roseGlow before:to-sakura/20 pl-10 sm:pl-14">
+
+        <!-- Role 1: Upcoming 24-Week Industrial Training -->
+        <article data-exp-cat="industry"
+          class="exp-card relative rounded-3xl border border-sakura/40 bg-gradient-to-br from-navyCard via-navyCard to-sakura/15 p-6 sm:p-8 shadow-xl shadow-sakura/10 transition duration-300 card-glow">
+          <span class="absolute top-8 -left-[2.15rem] sm:-left-[2.65rem] h-4 w-4 rounded-full border-4 border-sakura bg-midnight ring-4 ring-sakura/25"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-2 rounded-full bg-sakura/20 border border-sakura/40 px-3.5 py-1 font-mono text-xs font-bold text-sakura">
+              <span class="h-2 w-2 rounded-full bg-sakura animate-ping"></span>
+              <span>UPCOMING · 2026 / 2027 (24 WEEKS)</span>
+            </div>
+            <span class="font-mono text-xs text-sakuraSoft">Melaka / Kedah / Remote</span>
+          </div>
+
+          <h2 class="mt-3 font-display text-xl sm:text-2xl font-bold text-white">
+            Software Developer / UI-UX Intern (Industrial Training)
+          </h2>
+          <p class="mt-1 text-sm font-semibold text-sakuraSoft">
+            Bachelor of Computer Science (Software Development) · FTMK, UTeM
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">
+            Seeking a 24-week internship placement to contribute to front-end web engineering, UI/UX prototyping in Figma, WordPress/PHP systems, and database-driven applications.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Full-Stack Web</span>
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">UI/UX Prototyping</span>
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Agile Teamwork</span>
+            </div>
+            <a href="contact.html" class="font-mono text-xs font-bold text-sakura hover:text-sakuraSoft transition">
+              Offer Placement &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Role 2: Freelance Web & UI/UX Developer -->
+        <article data-exp-cat="freelance"
+          class="exp-card relative rounded-3xl border border-white/10 bg-navyCard/90 p-6 sm:p-8 transition duration-300 card-glow">
+          <span class="absolute top-8 -left-[2.15rem] sm:-left-[2.65rem] h-4 w-4 rounded-full border-4 border-sakura bg-midnight"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3.5 py-1 font-mono text-xs font-semibold text-sakuraSoft">
+              2024 – Present · Freelance
+            </span>
+            <span class="font-mono text-xs text-slate-400">Melaka &amp; Kedah</span>
+          </div>
+
+          <h2 class="mt-3 font-display text-xl sm:text-2xl font-bold text-white">
+            Freelance Web &amp; UI/UX Designer
+          </h2>
+          <p class="mt-1 text-sm font-semibold text-sakuraSoft">
+            Independent Client Projects (Kopi &amp; Co. Cafe, StudyMate Portal)
+          </p>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-300 list-disc list-inside">
+            <li>Designed and developed a touch-friendly tablet POS and mobile QR table menu for an independent Melaka cafe, cutting order entry taps by 35%.</li>
+            <li>Built a responsive peer-tutoring discovery and session booking portal achieving a 98/100 Lighthouse performance score.</li>
+            <li>Collaborated directly with small business owners from wireframing in Figma to responsive front-end deployment.</li>
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">HTML / Tailwind CSS</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">JavaScript</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Figma</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">WordPress</span>
+          </div>
+        </article>
+
+        <!-- Role 3: Diploma Industrial Training / Internship -->
+        <article data-exp-cat="industry"
+          class="exp-card relative rounded-3xl border border-white/10 bg-navyCard/90 p-6 sm:p-8 transition duration-300 card-glow">
+          <span class="absolute top-8 -left-[2.15rem] sm:-left-[2.65rem] h-4 w-4 rounded-full border-4 border-sakura bg-midnight"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3.5 py-1 font-mono text-xs font-semibold text-sakuraSoft">
+              2023 – 2024 · Diploma Practicum
+            </span>
+            <span class="font-mono text-xs text-slate-400">Politeknik PSMZA · JTMK</span>
+          </div>
+
+          <h2 class="mt-3 font-display text-xl sm:text-2xl font-bold text-white">
+            IT &amp; Web System Trainee
+          </h2>
+          <p class="mt-1 text-sm font-semibold text-sakuraSoft">
+            Diploma in Information Technology (Digital Technology)
+          </p>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-slate-300 list-disc list-inside">
+            <li>Assisted with web portal maintenance, relational database updates (SQL/MySQL), and technical documentation.</li>
+            <li>Co-developed <strong class="text-white">SPPBT Majlis Perbandaran Dungun</strong>, a municipal premises and land rental portal that won <em>Projek Pilihan Juri (Kolaborasi)</em>.</li>
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">PHP</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">SQL / MySQL</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">System Testing</span>
+          </div>
+        </article>
+
+        <!-- Role 4: FTMK Peer Mentor -->
+        <article data-exp-cat="leadership"
+          class="exp-card relative rounded-3xl border border-white/10 bg-navyCard/90 p-6 sm:p-8 transition duration-300 card-glow">
+          <span class="absolute top-8 -left-[2.15rem] sm:-left-[2.65rem] h-4 w-4 rounded-full border-4 border-sakura bg-midnight"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3.5 py-1 font-mono text-xs font-semibold text-sakuraSoft">
+              2024 – Present · Campus Leadership
+            </span>
+            <span class="font-mono text-xs text-slate-400">FTMK, UTeM</span>
+          </div>
+
+          <h2 class="mt-3 font-display text-xl sm:text-2xl font-bold text-white">
+            FTMK Technical Peer Mentor
+          </h2>
+          <p class="mt-1 text-sm font-semibold text-sakuraSoft">
+            Faculty of Information and Communication Technology, UTeM
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">
+            Guided junior Computer Science students in foundational programming (Java &amp; C++), responsive HTML/CSS layouts, and collaborative Git &amp; GitHub version control workflows.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Mentoring</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Git &amp; GitHub</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Java &amp; C++</span>
+          </div>
+        </article>
+
+        <!-- Role 5: President, Creative Multimedia Club -->
+        <article data-exp-cat="leadership"
+          class="exp-card relative rounded-3xl border border-white/10 bg-navyCard/90 p-6 sm:p-8 transition duration-300 card-glow">
+          <span class="absolute top-8 -left-[2.15rem] sm:-left-[2.65rem] h-4 w-4 rounded-full border-4 border-sakura bg-midnight"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3.5 py-1 font-mono text-xs font-semibold text-sakuraSoft">
+              Leadership Role
+            </span>
+            <span class="font-mono text-xs text-slate-400">SMK Bukit Baru</span>
+          </div>
+
+          <h2 class="mt-3 font-display text-xl sm:text-2xl font-bold text-white">
+            President, Creative Multimedia Club
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">
+            Led digital design workshops, coordinated school multimedia productions, and organized student poster &amp; interface design showcases.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Page Navigation -->
+    <nav aria-label="Page sequence" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-6 py-10">
+      <a href="works.html"
+        class="inline-flex items-center gap-2 rounded-full border border-sakura/40 bg-navyCard px-6 py-3 text-sm font-semibold text-sakuraSoft hover:border-sakura hover:text-white transition">
+        &larr; Previous: Projects
+      </a>
+      <a href="contact.html"
+        class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sakura to-roseGlow px-7 py-3 text-sm font-bold text-white shadow-lg shadow-roseGlow/30 hover:scale-105 transition">
+        Next: Contact &amp; Hire Me &rarr;
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="relative z-20 border-t border-white/10 bg-navyCard/60 py-7 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6">
+      <span class="font-mono">&copy; 2026 Farisya Nur'Ain · UTeM Digital Portfolio</span>
+      <div class="flex flex-wrap gap-5 font-mono">
+        <a href="index.html" class="hover:text-sakura transition">Home</a>
+        <a href="about.html" class="hover:text-sakura transition">About</a>
+        <a href="academics.html" class="hover:text-sakura transition">Academics</a>
+        <a href="works.html" class="hover:text-sakura transition">Projects</a>
+        <a href="experience.html" class="text-sakura font-semibold">Experience</a>
+        <a href="contact.html" class="hover:text-sakura transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>

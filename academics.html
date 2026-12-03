@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic History · Farisya Nur'Ain</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  
+  
+</head>
+
+<body class="bg-midnight text-white font-sans antialiased selection:bg-sakura selection:text-white overflow-x-hidden flex min-h-screen flex-col relative">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-sakura focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+    href="#main-content">Skip to main content</a>
+
+  <!-- Ambient Sakura Petals Canvas -->
+  <canvas id="sakura-canvas" class="pointer-events-none fixed inset-0 z-10 opacity-75" aria-hidden="true"></canvas>
+
+  <!-- Ambient Neon Radial Glows -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-28 right-10 h-[28rem] w-[28rem] rounded-full bg-sakura/20 blur-[120px] animate-glow"></div>
+    <div class="absolute top-1/2 -left-32 h-[26rem] w-[26rem] rounded-full bg-rose-600/15 blur-[120px]"></div>
+    <div class="absolute bottom-10 right-1/4 h-[22rem] w-[22rem] rounded-full bg-fuchsia-600/15 blur-[110px]"></div>
+  </div>
+
+  <!-- Floating Pill Navbar (Consistent across Home, About & Academics) -->
+  <header class="sticky top-4 z-40 px-4 sm:px-6">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full bg-sakuraSoft/95 px-5 sm:px-7 text-midnight shadow-xl shadow-sakura/20 backdrop-blur-md">
+      <a href="index.html" class="font-display text-base sm:text-lg font-extrabold tracking-wider text-roseGlow">
+        FARISYA
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:block">
+        <ul class="flex items-center gap-6 font-mono text-xs font-semibold uppercase tracking-wider text-midnight/80">
+          <li><a href="index.html" class="hover:text-roseGlow transition-colors">Home</a></li>
+          <li><a href="about.html" class="hover:text-roseGlow transition-colors">About</a></li>
+          <li><a href="academics.html" class="text-roseGlow border-b-2 border-roseGlow pb-0.5">Academics</a></li>
+          <li><a href="works.html" class="hover:text-roseGlow transition-colors">Projects</a></li>
+          <li><a href="experience.html" class="hover:text-roseGlow transition-colors">Experience</a></li>
+          <li><a href="contact.html" class="hover:text-roseGlow transition-colors">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="contact.html"
+          class="rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 sm:px-5 py-2 text-xs font-bold text-white shadow-md shadow-roseGlow/40 transition hover:scale-105">
+          Hire Me
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"
+          class="md:hidden rounded-full bg-midnight/10 px-3 py-1.5 font-mono text-xs font-bold text-midnight">
+          &#9776;
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobile-nav" class="hidden md:hidden mx-auto mt-2 max-w-5xl rounded-3xl border border-sakura/30 bg-navyCard/95 p-5 backdrop-blur-xl shadow-2xl">
+      <ul class="flex flex-col gap-3.5 font-mono text-sm">
+        <li><a href="index.html" class="block text-slate-300 hover:text-sakura">01. Home</a></li>
+        <li><a href="about.html" class="block text-slate-300 hover:text-sakura">02. About Me</a></li>
+        <li><a href="academics.html" class="block text-sakura font-bold">03. Academics</a></li>
+        <li><a href="works.html" class="block text-slate-300 hover:text-sakura">04. Projects</a></li>
+        <li><a href="experience.html" class="block text-slate-300 hover:text-sakura">05. Experience</a></li>
+        <li><a href="contact.html" class="block text-slate-300 hover:text-sakura">06. Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="flex-1 relative z-20">
+
+    <!-- 1. CHAPTER HEADER & EDUCATION JOURNEY (Inspired by Reference Bottom Education Section) -->
+    <section class="mx-auto max-w-6xl px-6 pt-10 pb-16 sm:pt-14 sm:pb-20">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 font-mono text-xs text-slate-400">
+        <span>03 / ACADEMICS — EDUCATION &amp; CREDENTIALS</span>
+        <span class="text-sakura">PAGE 3 OF 6</span>
+      </div>
+
+      <!-- Header + Tab Switcher -->
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4" data-hci="Information Organization: Tabbed Chunking">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-sakura">MY ACADEMIC JOURNEY</span>
+          <h1 class="mt-1.5 font-display text-3xl sm:text-5xl font-bold">
+            🌸 <span class="text-sakura neon-text">Education</span> 🌸
+          </h1>
+        </div>
+
+        <div class="inline-flex flex-wrap gap-1.5 rounded-full border border-sakura/30 bg-navyCard/90 p-1.5">
+          <button type="button" data-tab-target="timeline"
+            class="acad-tab-btn cursor-pointer rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-1.5 font-mono text-xs font-bold text-white shadow shadow-roseGlow/30 transition">
+            Timeline
+          </button>
+          <button type="button" data-tab-target="coursework"
+            class="acad-tab-btn cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-semibold text-sakuraSoft hover:text-white transition">
+            UTeM Coursework
+          </button>
+          <button type="button" data-tab-target="honours"
+            class="acad-tab-btn cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-semibold text-sakuraSoft hover:text-white transition">
+            Honours Summary
+          </button>
+          <button type="button" data-tab-target="certificates"
+            class="acad-tab-btn cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-semibold text-sakuraSoft hover:text-white transition">
+            Certificates (7)
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 1: TIMELINE (Sakura Branch Left + Stacked Education Cards Right) -->
+      <div id="panel-timeline" class="acad-panel grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Glowing Sakura Blossom Branch Artwork (4 cols) -->
+        <div class="lg:col-span-4 hidden lg:flex justify-center">
+          <div class="relative animate-float">
+            <div class="absolute inset-4 rounded-full bg-sakura/25 blur-3xl"></div>
+            <svg viewBox="0 0 260 440" class="relative w-64 drop-shadow-[0_0_24px_rgba(255,77,141,0.55)]" aria-hidden="true">
+              <!-- Branch -->
+              <path d="M90,420 C110,330 85,250 135,170 C165,120 155,65 185,20" fill="none" stroke="#8F2D56" stroke-width="6" stroke-linecap="round" />
+              <path d="M112,285 C145,265 175,260 210,235" fill="none" stroke="#8F2D56" stroke-width="4" stroke-linecap="round" />
+              <path d="M126,185 C95,165 70,150 45,120" fill="none" stroke="#8F2D56" stroke-width="4" stroke-linecap="round" />
+              <!-- Glowing Blossoms -->
+              <g fill="#FF7EB3">
+                <circle cx="185" cy="24" r="14" opacity="0.9" />
+                <circle cx="155" cy="75" r="18" fill="#FFB3D1" />
+                <circle cx="135" cy="145" r="20" fill="#FF4D8D" />
+                <circle cx="52" cy="122" r="16" fill="#FFD1E3" />
+                <circle cx="92" cy="162" r="15" fill="#FF85B8" />
+                <circle cx="206" cy="236" r="17" fill="#FFD1E3" />
+                <circle cx="158" cy="264" r="19" fill="#FF5C97" />
+                <circle cx="105" cy="325" r="18" fill="#FFB3D1" />
+                <circle cx="96" cy="385" r="14" fill="#FF4D8D" />
+              </g>
+              <!-- Blossom Centers -->
+              <g fill="#FFF5F9">
+                <circle cx="155" cy="75" r="4" />
+                <circle cx="135" cy="145" r="5" />
+                <circle cx="52" cy="122" r="4" />
+                <circle cx="206" cy="236" r="4" />
+                <circle cx="158" cy="264" r="5" />
+                <circle cx="105" cy="325" r="4" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Stacked Education Cards (8 cols) -->
+        <div class="lg:col-span-8 space-y-5" data-hci="Gestalt Continuity: Vertical Timeline">
+          <!-- Card 1: UTeM -->
+          <article class="rounded-2xl border border-white/10 bg-navyCard/90 p-6 sm:p-7 transition duration-300 card-glow">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display text-xl font-bold text-white">
+                Bachelor of Computer Science (Software Development)
+              </h2>
+              <span class="rounded-full bg-sakura/20 border border-sakura/40 px-3 py-0.5 font-mono text-xs font-semibold text-sakura">
+                CGPA 3.74
+              </span>
+            </div>
+            <p class="mt-1 text-sm font-semibold text-sakuraSoft">
+              Universiti Teknikal Malaysia Melaka (UTeM) — FTMK
+            </p>
+            <div class="mt-2 flex flex-wrap items-center gap-4 font-mono text-xs text-slate-400">
+              <span>📅 2023 – Present (Current)</span>
+              <span>🏅 Dean’s List (4 Semesters)</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-300">
+              Focusing on Human-Computer Interaction, UI/UX prototyping, interactive multimedia systems &amp; full-stack web engineering.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Human-Computer Interaction</span>
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Interactive Multimedia</span>
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Web Application Dev</span>
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Usability Testing</span>
+            </div>
+          </article>
+
+          <!-- Card 2: PSMZA -->
+          <article class="rounded-2xl border border-white/10 bg-navyCard/90 p-6 sm:p-7 transition duration-300 card-glow">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display text-xl font-bold text-white">
+                Diploma in Information Technology (Digital Technology)
+              </h2>
+              <span class="rounded-full bg-sakura/20 border border-sakura/40 px-3 py-0.5 font-mono text-xs font-semibold text-sakura">
+                Jury’s Choice FYP
+              </span>
+            </div>
+            <p class="mt-1 text-sm font-semibold text-sakuraSoft">
+              Politeknik Sultan Mizan Zainal Abidin (PSMZA) — JTMK
+            </p>
+            <div class="mt-2 flex flex-wrap items-center gap-4 font-mono text-xs text-slate-400">
+              <span>📅 2021 – 2024 (Diploma)</span>
+              <span>🏆 Winner: Projek Pilihan Juri Kolaborasi</span>
+            </div>
+            <p class="mt-3 text-sm text-slate-300">
+              Built SPPBT Majlis Perbandaran Dungun, a premises and land rental portal created in collaboration with industry stakeholders.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Web Development</span>
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Database Systems</span>
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">FYP Exhibition</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Secondary School -->
+          <article class="rounded-2xl border border-white/10 bg-navyCard/90 p-6 sm:p-7 transition duration-300 card-glow">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display text-xl font-bold text-white">
+                Pure Science &amp; Computer Science Track
+              </h2>
+              <span class="rounded-full bg-sakura/20 border border-sakura/40 px-3 py-0.5 font-mono text-xs font-semibold text-sakura">
+                SPM: 7A 2B
+              </span>
+            </div>
+            <p class="mt-1 text-sm font-semibold text-sakuraSoft">
+              SMK Bukit Baru, Melaka (Secondary School)
+            </p>
+            <div class="mt-2 flex flex-wrap items-center gap-4 font-mono text-xs text-slate-400">
+              <span>📅 2017 – 2021</span>
+              <span>🎨 President, Creative Multimedia Club</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 2: UTeM COURSEWORK -->
+      <div id="panel-coursework" class="acad-panel hidden grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="rounded-2xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 card-glow">
+          <span class="inline-block rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs font-semibold text-sakura">
+            BITM 2313
+          </span>
+          <h3 class="mt-3 font-display text-xl font-bold text-white">Human-Computer Interaction</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Norman’s principles, Shneiderman’s 8 Golden Rules, Nielsen’s Heuristics, Fitts’s &amp; Hick’s laws, and SUS evaluation.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 card-glow">
+          <span class="inline-block rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs font-semibold text-sakura">
+            BITM 2113
+          </span>
+          <h3 class="mt-3 font-display text-xl font-bold text-white">Web &amp; Interactive Design</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Semantic HTML5, responsive Tailwind/CSS Grid, WCAG accessibility, and client-side JavaScript micro-interactions.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 card-glow">
+          <span class="inline-block rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs font-semibold text-sakura">
+            BITS 2513
+          </span>
+          <h3 class="mt-3 font-display text-xl font-bold text-white">Software Engineering</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Requirements elicitation, agile sprints, UML information architecture, and automated usability verification.
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 3: HONOURS SUMMARY -->
+      <div id="panel-honours" class="acad-panel hidden grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 card-glow">
+          <span class="inline-block rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs font-semibold text-sakura">
+            Competition Award · 2023
+          </span>
+          <h3 class="mt-3 font-display text-xl font-bold text-white">Projek Pilihan Juri (Kolaborasi)</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Won Jury’s Choice at JTMK PSMZA for Sistem Penyewaan Tanah &amp; Premis Majlis Perbandaran Dungun.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 card-glow">
+          <span class="inline-block rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs font-semibold text-sakura">
+            AI, Cloud &amp; Security
+          </span>
+          <h3 class="mt-3 font-display text-xl font-bold text-white">Ministry of Digital &amp; Microsoft Certified</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Completed Agentic AI for All, AI Safety, Cloud untuk Rakyat, and Ready4AI &amp; Security Malaysia.
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB PANEL 4: SEPARATE CERTIFICATES VIEW -->
+      <div id="panel-certificates" class="acad-panel hidden" data-hci="Information Organization: Categorized Credentials">
+        <div class="mb-10">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold">
+            🌸 <span class="text-sakura neon-text">Verified Certificates</span> 🌸
+          </h2>
+          <p class="mt-1.5 text-sm text-slate-400">
+            Separated into Competition &amp; Awards and AI, Cloud &amp; Security
+          </p>
+        </div>
+
+        <!-- CATEGORY A: COMPETITIONS & AWARDS (3 Cards) -->
+        <div class="mb-14">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-sakura/25 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="rounded-full bg-sakura/20 px-3 py-1 font-mono text-xs font-bold text-sakura">CATEGORY 01</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Competitions &amp; Awards</h3>
+            </div>
+            <span class="font-mono text-xs text-slate-400">03 CREDENTIALS</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <!-- Competition 1 -->
+            <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 hover:-translate-y-1 card-glow">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h4 class="font-display text-lg font-bold text-white">Projek Pilihan Juri (Kolaborasi)</h4>
+                  <span class="font-mono text-xs font-bold text-sakura shrink-0">2023</span>
+                </div>
+                <p class="mt-1 text-xs font-medium text-slate-400">PSMZA JTMK &amp; MDEC · SPPBT MPD</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">Jury’s Choice</span>
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">FYP Award</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center gap-2.5 pt-4 border-t border-white/10">
+                <button type="button" data-open-cert="public/files/kolaborasi.pdf" data-cert-title="Projek Pilihan Juri (Kolaborasi) — SPPBT MPD"
+                  class="flex-1 cursor-pointer rounded-full bg-sakura/20 border border-sakura/40 px-3.5 py-2 font-mono text-xs font-semibold text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                  👁 View Certificate
+                </button>
+                <a href="public/files/kolaborasi.pdf" target="_blank" rel="noopener noreferrer"
+                  class="rounded-full border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-300 hover:border-sakura hover:text-sakura transition">
+                  PDF &nearr;
+                </a>
+              </div>
+            </article>
+
+            <!-- Competition 2 -->
+            <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 hover:-translate-y-1 card-glow">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h4 class="font-display text-lg font-bold text-white">#MyDigitalMaker Fair 2023</h4>
+                  <span class="font-mono text-xs font-bold text-sakura shrink-0">2023</span>
+                </div>
+                <p class="mt-1 text-xs font-medium text-slate-400">MDEC Malaysia Digital</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">Digital Innovation</span>
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">MDEC</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center gap-2.5 pt-4 border-t border-white/10">
+                <button type="button" data-open-cert="public/files/certificatemd.pdf" data-cert-title="#MyDigitalMaker Fair 2023 — MDEC"
+                  class="flex-1 cursor-pointer rounded-full bg-sakura/20 border border-sakura/40 px-3.5 py-2 font-mono text-xs font-semibold text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                  👁 View Certificate
+                </button>
+                <a href="public/files/certificatemd.pdf" target="_blank" rel="noopener noreferrer"
+                  class="rounded-full border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-300 hover:border-sakura hover:text-sakura transition">
+                  PDF &nearr;
+                </a>
+              </div>
+            </article>
+
+            <!-- Competition 3 -->
+            <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 hover:-translate-y-1 card-glow">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h4 class="font-display text-lg font-bold text-white">VICTEX’23 E-Quiz</h4>
+                  <span class="font-mono text-xs font-bold text-sakura shrink-0">2023</span>
+                </div>
+                <p class="mt-1 text-xs font-medium text-slate-400">PSMZA &amp; Universitas Ibnu Sina</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">International</span>
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">Tech Quiz</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center gap-2.5 pt-4 border-t border-white/10">
+                <button type="button" data-open-cert="public/files/certificate%20FARISYA%20NUR%20AIN%20BINTI%20AHMAD%20FAIS.pdf" data-cert-title="VICTEX'23 International E-Quiz"
+                  class="flex-1 cursor-pointer rounded-full bg-sakura/20 border border-sakura/40 px-3.5 py-2 font-mono text-xs font-semibold text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                  👁 View Certificate
+                </button>
+                <a href="public/files/certificate%20FARISYA%20NUR%20AIN%20BINTI%20AHMAD%20FAIS.pdf" target="_blank" rel="noopener noreferrer"
+                  class="rounded-full border border-white/15 px-3.5 py-2 font-mono text-xs text-slate-300 hover:border-sakura hover:text-sakura transition">
+                  PDF &nearr;
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- CATEGORY B: AI, CLOUD & SECURITY CERTIFICATIONS (4 Cards) -->
+        <div>
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-sakura/25 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="rounded-full bg-sakura/20 px-3 py-1 font-mono text-xs font-bold text-sakura">CATEGORY 02</span>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white">AI, Cloud &amp; Security</h3>
+            </div>
+            <span class="font-mono text-xs text-slate-400">04 CREDENTIALS</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <!-- AI & Cloud 1 -->
+            <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 hover:-translate-y-1 card-glow">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-display text-base font-bold text-white">Agentic AI for All</h4>
+                  <span class="font-mono text-xs font-bold text-sakura shrink-0">2026</span>
+                </div>
+                <p class="mt-1 text-xs font-medium text-slate-400">Ministry of Digital Malaysia</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">Agentic AI</span>
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">AI Literacy</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center gap-2 pt-4 border-t border-white/10">
+                <button type="button" data-open-cert="public/files/Agentic%20AI%20for%20All.pdf" data-cert-title="Agentic AI for All — Ministry of Digital"
+                  class="flex-1 cursor-pointer rounded-full bg-sakura/20 border border-sakura/40 px-3 py-2 font-mono text-xs font-semibold text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                  👁 Preview
+                </button>
+                <a href="public/files/Agentic%20AI%20for%20All.pdf" target="_blank" rel="noopener noreferrer"
+                  class="rounded-full border border-white/15 px-3 py-2 font-mono text-xs text-slate-300 hover:border-sakura hover:text-sakura transition">
+                  PDF &nearr;
+                </a>
+              </div>
+            </article>
+
+            <!-- AI & Cloud 2 -->
+            <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 hover:-translate-y-1 card-glow">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-display text-base font-bold text-white">AI Safety</h4>
+                  <span class="font-mono text-xs font-bold text-sakura shrink-0">2026</span>
+                </div>
+                <p class="mt-1 text-xs font-medium text-slate-400">Ministry of Digital Malaysia</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">Responsible AI</span>
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">Ethics</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center gap-2 pt-4 border-t border-white/10">
+                <button type="button" data-open-cert="public/files/AI%20Safety.pdf" data-cert-title="AI Safety — Ministry of Digital"
+                  class="flex-1 cursor-pointer rounded-full bg-sakura/20 border border-sakura/40 px-3 py-2 font-mono text-xs font-semibold text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                  👁 Preview
+                </button>
+                <a href="public/files/AI%20Safety.pdf" target="_blank" rel="noopener noreferrer"
+                  class="rounded-full border border-white/15 px-3 py-2 font-mono text-xs text-slate-300 hover:border-sakura hover:text-sakura transition">
+                  PDF &nearr;
+                </a>
+              </div>
+            </article>
+
+            <!-- AI & Cloud 3 -->
+            <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 hover:-translate-y-1 card-glow">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-display text-base font-bold text-white">Cloud untuk Rakyat</h4>
+                  <span class="font-mono text-xs font-bold text-sakura shrink-0">2026</span>
+                </div>
+                <p class="mt-1 text-xs font-medium text-slate-400">Ministry of Digital Malaysia</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">Cloud Basics</span>
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">Infrastructure</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center gap-2 pt-4 border-t border-white/10">
+                <button type="button" data-open-cert="public/files/Cloud%20untuk%20Rakyat.pdf" data-cert-title="Cloud untuk Rakyat — Ministry of Digital"
+                  class="flex-1 cursor-pointer rounded-full bg-sakura/20 border border-sakura/40 px-3 py-2 font-mono text-xs font-semibold text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                  👁 Preview
+                </button>
+                <a href="public/files/Cloud%20untuk%20Rakyat.pdf" target="_blank" rel="noopener noreferrer"
+                  class="rounded-full border border-white/15 px-3 py-2 font-mono text-xs text-slate-300 hover:border-sakura hover:text-sakura transition">
+                  PDF &nearr;
+                </a>
+              </div>
+            </article>
+
+            <!-- AI & Cloud 4 -->
+            <article class="flex flex-col justify-between rounded-2xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 hover:-translate-y-1 card-glow">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-display text-base font-bold text-white">Ready4AI &amp; Security</h4>
+                  <span class="font-mono text-xs font-bold text-sakura shrink-0">2024</span>
+                </div>
+                <p class="mt-1 text-xs font-medium text-slate-400">Microsoft &amp; IWFCI Malaysia</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">Microsoft</span>
+                  <span class="rounded-full bg-sakura/15 border border-sakura/30 px-2.5 py-0.5 font-mono text-[11px] text-sakuraSoft">Cybersecurity</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center gap-2 pt-4 border-t border-white/10">
+                <button type="button" data-open-cert="public/files/microsoft.pdf" data-cert-title="Ready4AI &amp; Security — Microsoft &amp; IWFCI"
+                  class="flex-1 cursor-pointer rounded-full bg-sakura/20 border border-sakura/40 px-3 py-2 font-mono text-xs font-semibold text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                  👁 Preview
+                </button>
+                <a href="public/files/microsoft.pdf" target="_blank" rel="noopener noreferrer"
+                  class="rounded-full border border-white/15 px-3 py-2 font-mono text-xs text-slate-300 hover:border-sakura hover:text-sakura transition">
+                  PDF &nearr;
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificate PDF Preview Modal -->
+    <div id="cert-modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-midnight/85 p-5 backdrop-blur-md" aria-hidden="true">
+      <div class="relative flex h-[86vh] w-full max-w-4xl flex-col rounded-3xl border border-sakura/40 bg-navyCard p-5 shadow-2xl shadow-sakura/25" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+        <div class="mb-3 flex items-center justify-between gap-3">
+          <h3 id="cert-modal-title" class="truncate font-display text-base font-bold text-white">Certificate Preview</h3>
+          <div class="flex items-center gap-2">
+            <a id="cert-modal-external" href="#" target="_blank" rel="noopener noreferrer"
+              class="rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-1.5 font-mono text-xs font-bold text-white hover:scale-105 transition">
+              Open Tab &nearr;
+            </a>
+            <button id="cert-modal-close" type="button" aria-label="Close certificate preview"
+              class="grid h-8 w-8 cursor-pointer place-items-center rounded-full border border-sakura/40 bg-midnight text-lg text-sakuraSoft hover:bg-sakura hover:text-white transition">
+              &times;
+            </button>
+          </div>
+        </div>
+        <iframe id="cert-modal-frame" title="Certificate PDF" class="w-full flex-1 rounded-2xl border border-white/10 bg-midnight"></iframe>
+      </div>
+    </div>
+
+    <!-- Page Navigation -->
+    <nav aria-label="Page sequence" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-6 py-10">
+      <a href="about.html"
+        class="inline-flex items-center gap-2 rounded-full border border-sakura/40 bg-navyCard px-6 py-3 text-sm font-semibold text-sakuraSoft hover:border-sakura hover:text-white transition">
+        &larr; Previous: About
+      </a>
+      <a href="works.html"
+        class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sakura to-roseGlow px-7 py-3 text-sm font-bold text-white shadow-lg shadow-roseGlow/30 hover:scale-105 transition">
+        Next: Projects &rarr;
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="relative z-20 border-t border-white/10 bg-navyCard/60 py-7 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6">
+      <span class="font-mono">&copy; 2026 Farisya Nur'Ain · UTeM Digital Portfolio</span>
+      <div class="flex flex-wrap gap-5 font-mono">
+        <a href="index.html" class="hover:text-sakura transition">Home</a>
+        <a href="about.html" class="hover:text-sakura transition">About</a>
+        <a href="academics.html" class="text-sakura font-semibold">Academics</a>
+        <a href="works.html" class="hover:text-sakura transition">Projects</a>
+        <a href="experience.html" class="hover:text-sakura transition">Experience</a>
+        <a href="contact.html" class="hover:text-sakura transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>

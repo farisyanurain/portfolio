@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Farisya Nur'Ain</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  
+  
+</head>
+
+<body class="bg-midnight text-white font-sans antialiased selection:bg-sakura selection:text-white overflow-x-hidden flex min-h-screen flex-col relative">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-sakura focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
+    href="#main-content">Skip to main content</a>
+
+  <!-- Ambient Sakura Petals Canvas -->
+  <canvas id="sakura-canvas" class="pointer-events-none fixed inset-0 z-10 opacity-75" aria-hidden="true"></canvas>
+
+  <!-- Ambient Neon Radial Glows -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-28 right-10 h-[28rem] w-[28rem] rounded-full bg-sakura/20 blur-[120px] animate-glow"></div>
+    <div class="absolute top-1/2 -left-32 h-[26rem] w-[26rem] rounded-full bg-rose-600/15 blur-[120px]"></div>
+    <div class="absolute bottom-10 right-1/4 h-[22rem] w-[22rem] rounded-full bg-fuchsia-600/15 blur-[110px]"></div>
+  </div>
+
+  <!-- Floating Pill Navbar -->
+  <header class="sticky top-4 z-40 px-4 sm:px-6">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full bg-sakuraSoft/95 px-5 sm:px-7 text-midnight shadow-xl shadow-sakura/20 backdrop-blur-md">
+      <a href="index.html" class="font-display text-base sm:text-lg font-extrabold tracking-wider text-roseGlow">
+        FARISYA
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:block">
+        <ul class="flex items-center gap-6 font-mono text-xs font-semibold uppercase tracking-wider text-midnight/80">
+          <li><a href="index.html" class="hover:text-roseGlow transition-colors">Home</a></li>
+          <li><a href="about.html" class="hover:text-roseGlow transition-colors">About</a></li>
+          <li><a href="academics.html" class="hover:text-roseGlow transition-colors">Academics</a></li>
+          <li><a href="works.html" class="hover:text-roseGlow transition-colors">Projects</a></li>
+          <li><a href="experience.html" class="hover:text-roseGlow transition-colors">Experience</a></li>
+          <li><a href="contact.html" class="text-roseGlow border-b-2 border-roseGlow pb-0.5">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#contact-form-section"
+          class="rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 sm:px-5 py-2 text-xs font-bold text-white shadow-md shadow-roseGlow/40 transition hover:scale-105">
+          Hire Me
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"
+          class="md:hidden rounded-full bg-midnight/10 px-3 py-1.5 font-mono text-xs font-bold text-midnight">
+          &#9776;
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobile-nav" class="hidden md:hidden mx-auto mt-2 max-w-5xl rounded-3xl border border-sakura/30 bg-navyCard/95 p-5 backdrop-blur-xl shadow-2xl">
+      <ul class="flex flex-col gap-3.5 font-mono text-sm">
+        <li><a href="index.html" class="block text-slate-300 hover:text-sakura">01. Home</a></li>
+        <li><a href="about.html" class="block text-slate-300 hover:text-sakura">02. About Me</a></li>
+        <li><a href="academics.html" class="block text-slate-300 hover:text-sakura">03. Academics</a></li>
+        <li><a href="works.html" class="block text-slate-300 hover:text-sakura">04. Projects</a></li>
+        <li><a href="experience.html" class="block text-slate-300 hover:text-sakura">05. Experience</a></li>
+        <li><a href="contact.html" class="block text-sakura font-bold">06. Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="flex-1 relative z-20">
+
+    <!-- 1. CHAPTER HEADER -->
+    <section class="mx-auto max-w-6xl px-6 pt-10 pb-20 sm:pt-14">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 font-mono text-xs text-slate-400">
+        <span>06 / CONTACT — LET'S CONNECT &amp; COLLABORATE</span>
+        <span class="text-sakura">PAGE 6 OF 6</span>
+      </div>
+
+      <div class="mb-12 max-w-2xl">
+        <span class="font-mono text-xs uppercase tracking-[0.25em] text-sakura">INTERNSHIP, FREELANCE &amp; INQUIRIES</span>
+        <h1 class="mt-2 font-display text-3xl sm:text-5xl font-bold">
+          🌸 Get in <span class="text-sakura neon-text">Touch</span> 🌸
+        </h1>
+        <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+          I'm currently open for <strong class="text-white">24-week Industrial Training (Internship)</strong> placements, UI/UX design collaborations, or freelance web builds. Reach out directly or drop a message below!
+        </p>
+      </div>
+
+      <!-- 2. TWO-COLUMN CONTACT GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: Direct Channels & Copy Cards (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+
+          <!-- Availability Badge Card -->
+          <div class="rounded-3xl border border-sakura/35 bg-gradient-to-br from-navyCard via-navyCard to-sakura/15 p-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-sakura/40 bg-midnight/80 px-3.5 py-1 font-mono text-[11px] text-sakuraSoft">
+              <span class="h-2 w-2 rounded-full bg-sakura animate-ping"></span>
+              <span>AVAILABLE · 2026/2027 INTAKE</span>
+            </div>
+            <h2 class="mt-3 font-display text-xl font-bold text-white">Based in Melaka &amp; Kedah</h2>
+            <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300">
+              Studying at <strong class="text-white">FTMK, UTeM</strong> (Durian Tunggal, Melaka) · Hometown in <strong class="text-sakuraSoft">Sungai Petani, Kedah</strong>. Open to on-site, hybrid, or remote roles.
+            </p>
+          </div>
+
+          <!-- Email Card with Copy Button -->
+          <div class="rounded-2xl border border-white/10 bg-navyCard/90 p-5 transition duration-300 card-glow">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-sakura">Email Address</span>
+              <button type="button" data-copy="farisyanurain69@gmail.com"
+                class="copy-btn cursor-pointer rounded-full border border-sakura/40 bg-midnight px-3 py-1 font-mono text-[10px] font-semibold text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                Copy Email
+              </button>
+            </div>
+            <a href="mailto:farisyanurain69@gmail.com" class="mt-2 block font-display text-base sm:text-lg font-bold text-white hover:text-sakura transition break-all">
+              farisyanurain69@gmail.com
+            </a>
+          </div>
+
+          <!-- WhatsApp & Phone Card -->
+          <div class="rounded-2xl border border-white/10 bg-navyCard/90 p-5 transition duration-300 card-glow">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-sakura">Phone &amp; WhatsApp</span>
+              <button type="button" data-copy="+60193769639"
+                class="copy-btn cursor-pointer rounded-full border border-sakura/40 bg-midnight px-3 py-1 font-mono text-[10px] font-semibold text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                Copy Number
+              </button>
+            </div>
+            <p class="mt-2 font-display text-lg font-bold text-white">+60 19-376 9639</p>
+            <div class="mt-3 flex flex-wrap gap-2.5 font-mono text-xs">
+              <a href="https://wa.me/60193769639" target="_blank" rel="noopener noreferrer"
+                class="rounded-full bg-sakura/20 border border-sakura/40 px-4 py-1.5 font-semibold text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                WhatsApp Chat &nearr;
+              </a>
+              <a href="tel:+60193769639"
+                class="rounded-full border border-white/15 px-4 py-1.5 text-slate-300 hover:border-sakura hover:text-sakura transition">
+                Call Direct &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Social Profiles Grid -->
+          <div class="grid grid-cols-2 gap-4">
+            <a href="https://www.linkedin.com/in/farisya-nur-ain/" target="_blank" rel="noopener noreferrer"
+              class="group rounded-2xl border border-white/10 bg-navyCard/90 p-5 transition duration-300 hover:-translate-y-1 card-glow">
+              <div class="flex items-center justify-between text-sakura">
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M5.2 8.6H2.1V22h3.1V8.6ZM3.65 2A1.8 1.8 0 1 0 3.7 5.6 1.8 1.8 0 0 0 3.65 2ZM22 13.9c0-4-2.1-5.8-4.9-5.8a4.2 4.2 0 0 0-3.8 2.1V8.6h-3.1V22h3.1v-6.6c0-1.7.3-3.4 2.5-3.4s2.2 2 2.2 3.5V22h3.1l.9-8.1Z"/></svg>
+                <span class="font-mono text-xs group-hover:translate-x-0.5 transition">&nearr;</span>
+              </div>
+              <div class="mt-3 font-display text-base font-bold text-white">LinkedIn</div>
+              <p class="mt-0.5 font-mono text-[11px] text-slate-400">/in/farisya-nur-ain</p>
+            </a>
+
+            <a href="https://github.com/farisyanurain" target="_blank" rel="noopener noreferrer"
+              class="group rounded-2xl border border-white/10 bg-navyCard/90 p-5 transition duration-300 hover:-translate-y-1 card-glow">
+              <div class="flex items-center justify-between text-sakura">
+                <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.1v3.2c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                <span class="font-mono text-xs group-hover:translate-x-0.5 transition">&nearr;</span>
+              </div>
+              <div class="mt-3 font-display text-base font-bold text-white">GitHub</div>
+              <p class="mt-0.5 font-mono text-[11px] text-slate-400">@farisyanurain</p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Message & CV Request Form (7 cols) -->
+        <div id="contact-form-section" class="lg:col-span-7">
+          <div class="rounded-3xl border border-sakura/30 bg-navyCard/90 p-6 sm:p-9 shadow-2xl shadow-sakura/15">
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display text-2xl font-bold text-white">Send a Message or Request CV</h2>
+                <p class="mt-1 text-xs sm:text-sm text-slate-400">Fill out the form below and I will respond as soon as possible.</p>
+              </div>
+              <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-[11px] text-sakuraSoft">
+                Response &lt; 24h
+              </span>
+            </div>
+
+            <!-- Topic Quick-Select Pills -->
+            <div class="mb-6">
+              <label class="mb-2 block font-mono text-xs uppercase tracking-wider text-sakuraSoft">Select Inquiry Topic</label>
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Inquiry topic">
+                <button type="button" data-topic="24-Week Internship Placement"
+                  class="topic-pill cursor-pointer rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-1.5 font-mono text-xs font-bold text-white shadow shadow-roseGlow/30 transition">
+                  Internship Placement
+                </button>
+                <button type="button" data-topic="Request Full CV & Transcript"
+                  class="topic-pill cursor-pointer rounded-full border border-sakura/40 bg-midnight px-4 py-1.5 font-mono text-xs text-sakuraSoft hover:border-sakura hover:text-white transition">
+                  Request CV
+                </button>
+                <button type="button" data-topic="Freelance Web / UI Project"
+                  class="topic-pill cursor-pointer rounded-full border border-sakura/40 bg-midnight px-4 py-1.5 font-mono text-xs text-sakuraSoft hover:border-sakura hover:text-white transition">
+                  Freelance Project
+                </button>
+                <button type="button" data-topic="General Hello"
+                  class="topic-pill cursor-pointer rounded-full border border-sakura/40 bg-midnight px-4 py-1.5 font-mono text-xs text-sakuraSoft hover:border-sakura hover:text-white transition">
+                  General Inquiry
+                </button>
+              </div>
+            </div>
+
+            <form id="portfolio-contact-form" class="space-y-5" novalidate>
+              <input type="hidden" id="inquiry-topic" name="topic" value="24-Week Internship Placement" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" class="mb-1.5 block font-mono text-xs text-slate-300">Your Name *</label>
+                  <input id="sender-name" name="name" type="text" required placeholder="e.g. Aina Sofea / HR Team"
+                    class="w-full rounded-2xl border border-white/15 bg-midnight/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sakura focus:outline-none focus:ring-2 focus:ring-sakura/30 transition" />
+                </div>
+
+                <div>
+                  <label for="sender-email" class="mb-1.5 block font-mono text-xs text-slate-300">Your Email *</label>
+                  <input id="sender-email" name="email" type="email" required placeholder="name@company.com"
+                    class="w-full rounded-2xl border border-white/15 bg-midnight/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sakura focus:outline-none focus:ring-2 focus:ring-sakura/30 transition" />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-org" class="mb-1.5 block font-mono text-xs text-slate-300">Company / Organization (Optional)</label>
+                <input id="sender-org" name="organization" type="text" placeholder="e.g. Tech Studio Melaka / UTeM"
+                  class="w-full rounded-2xl border border-white/15 bg-midnight/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sakura focus:outline-none focus:ring-2 focus:ring-sakura/30 transition" />
+              </div>
+
+              <div>
+                <label for="sender-message" class="mb-1.5 block font-mono text-xs text-slate-300">Message *</label>
+                <textarea id="sender-message" name="message" rows="4" required
+                  placeholder="Share details about your internship role, project timeline, or CV request..."
+                  class="w-full rounded-2xl border border-white/15 bg-midnight/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-sakura focus:outline-none focus:ring-2 focus:ring-sakura/30 transition"></textarea>
+              </div>
+
+              <!-- Validation Error Banner -->
+              <div id="form-error" class="hidden rounded-2xl border border-rose-500/50 bg-rose-500/15 px-4 py-3 font-mono text-xs text-rose-200" role="alert">
+                Please fill in your name, a valid email address, and your message before sending.
+              </div>
+
+              <!-- Success Confirmation Box -->
+              <div id="form-success" class="hidden rounded-2xl border border-sakura/50 bg-sakura/15 p-5" role="status">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-display text-base font-bold text-white">🌸 Message Ready &amp; Logged!</h3>
+                    <p id="form-success-text" class="mt-1 text-xs sm:text-sm text-sakuraSoft">
+                      Thank you for reaching out! You can also launch your email client directly below to send immediately.
+                    </p>
+                  </div>
+                </div>
+                <div class="mt-4 flex flex-wrap gap-3">
+                  <a id="mailto-launch-btn" href="mailto:farisyanurain69@gmail.com"
+                    class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-sakura to-roseGlow px-5 py-2 font-mono text-xs font-bold text-white shadow hover:scale-105 transition">
+                    Open in Email App &nearr;
+                  </a>
+                  <button type="button" id="reset-form-btn"
+                    class="cursor-pointer rounded-full border border-white/20 px-4 py-2 font-mono text-xs text-slate-300 hover:border-sakura hover:text-white transition">
+                    Send Another
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-4">
+                <span class="font-mono text-[11px] text-slate-400">* Required fields</span>
+                <button type="submit"
+                  class="w-full sm:w-auto cursor-pointer inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sakura to-roseGlow px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-roseGlow/40 transition hover:scale-105">
+                  <span>Send Message</span>
+                  <span>&rarr;</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- Page Navigation (Directly from Experience -> Contact -> Home) -->
+    <nav aria-label="Page sequence" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-6 py-10">
+      <a href="experience.html"
+        class="inline-flex items-center gap-2 rounded-full border border-sakura/40 bg-navyCard px-6 py-3 text-sm font-semibold text-sakuraSoft hover:border-sakura hover:text-white transition">
+        &larr; Previous: Experience
+      </a>
+      <a href="index.html"
+        class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sakura to-roseGlow px-7 py-3 text-sm font-bold text-white shadow-lg shadow-roseGlow/30 hover:scale-105 transition">
+        Back to Home &rarr;
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="relative z-20 border-t border-white/10 bg-navyCard/60 py-7 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6">
+      <span class="font-mono">&copy; 2026 Farisya Nur'Ain · UTeM Digital Portfolio</span>
+      <div class="flex flex-wrap gap-5 font-mono">
+        <a href="index.html" class="hover:text-sakura transition">Home</a>
+        <a href="about.html" class="hover:text-sakura transition">About</a>
+        <a href="academics.html" class="hover:text-sakura transition">Academics</a>
+        <a href="works.html" class="hover:text-sakura transition">Projects</a>
+        <a href="experience.html" class="hover:text-sakura transition">Experience</a>
+        <a href="contact.html" class="text-sakura font-semibold">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>

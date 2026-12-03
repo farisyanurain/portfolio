@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me · Farisya Nur Ain</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  
+  
+</head>
+
+<body class="bg-midnight text-white font-sans antialiased selection:bg-sakura selection:text-white overflow-x-hidden flex min-h-screen flex-col relative">
+
+  <!-- Ambient Sakura Petals Canvas -->
+  <canvas id="sakura-canvas" class="pointer-events-none fixed inset-0 z-10 opacity-75" aria-hidden="true"></canvas>
+
+  <!-- Ambient Neon Radial Glows -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 right-10 h-[28rem] w-[28rem] rounded-full bg-sakura/20 blur-[120px] animate-glow"></div>
+    <div class="absolute top-1/2 -left-32 h-[26rem] w-[26rem] rounded-full bg-rose-600/15 blur-[120px]"></div>
+    <div class="absolute bottom-0 right-1/4 h-[22rem] w-[22rem] rounded-full bg-fuchsia-600/15 blur-[110px]"></div>
+  </div>
+
+  <!-- Floating Pill Navbar (Inspired by Reference) -->
+  <header class="sticky top-4 z-40 px-4 sm:px-6">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full bg-sakuraSoft/95 px-5 sm:px-7 text-midnight shadow-xl shadow-sakura/20 backdrop-blur-md">
+      <!-- Brand -->
+      <a href="index.html" class="font-display text-base sm:text-lg font-extrabold tracking-wider text-roseGlow">
+        FARISYA
+      </a>
+
+      <!-- Desktop Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:block">
+        <ul class="flex items-center gap-6 font-mono text-xs font-semibold uppercase tracking-wider text-midnight/80">
+          <li><a href="index.html" class="hover:text-roseGlow transition-colors">Home</a></li>
+          <li><a href="about.html" class="text-roseGlow border-b-2 border-roseGlow pb-0.5">About</a></li>
+          <li><a href="academics.html" class="hover:text-roseGlow transition-colors">Academics</a></li>
+          <li><a href="works.html" class="hover:text-roseGlow transition-colors">Projects</a></li>
+          <li><a href="experience.html" class="hover:text-roseGlow transition-colors">Experience</a></li>
+          <li><a href="contact.html" class="hover:text-roseGlow transition-colors">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Pill + Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a href="contact.html"
+          class="rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 sm:px-5 py-2 text-xs font-bold text-white shadow-md shadow-roseGlow/40 transition hover:scale-105">
+          Hire Me
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"
+          class="md:hidden rounded-full bg-midnight/10 px-3 py-1.5 font-mono text-xs font-bold text-midnight">
+          &#9776;
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobile-nav" class="hidden md:hidden mx-auto mt-2 max-w-5xl rounded-3xl border border-sakura/30 bg-navyCard/95 p-5 backdrop-blur-xl shadow-2xl">
+      <ul class="flex flex-col gap-3.5 font-mono text-sm">
+        <li><a href="index.html" class="block text-slate-300 hover:text-sakura">01. Home</a></li>
+        <li><a href="about.html" class="block text-sakura font-bold">02. About Me</a></li>
+        <li><a href="academics.html" class="block text-slate-300 hover:text-sakura">03. Academics</a></li>
+        <li><a href="works.html" class="block text-slate-300 hover:text-sakura">04. Projects</a></li>
+        <li><a href="experience.html" class="block text-slate-300 hover:text-sakura">05. Experience</a></li>
+        <li><a href="contact.html" class="block text-slate-300 hover:text-sakura">06. Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="flex-1 relative z-20">
+
+    <!-- 1. COMPACT CHAPTER HEADER & PERSONAL STORY + PHOTO COLLAGE -->
+    <section class="mx-auto max-w-6xl px-6 pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <!-- Top Chapter Breadcrumb -->
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 font-mono text-xs text-slate-400">
+        <span>02 / ABOUT ME — PERSONAL DOSSIER</span>
+        <span class="text-sakura">SUNGAI PETANI, KEDAH &rarr; MELAKA</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left Story & Quick Facts Column (6 cols) -->
+        <div class="lg:col-span-6">
+          <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight">
+            🌸 The Person <span class="text-sakura neon-text">Behind</span> the Code
+          </h1>
+
+          <p class="mt-5 text-sm sm:text-base leading-relaxed text-slate-300">
+            I'm <strong class="text-white">Farisya Nur'Ain binti Ahmad Fais</strong>, raised in <strong class="text-sakuraSoft">Sungai Petani, Kedah</strong> and currently pursuing a Bachelor of Computer Science (Software Development) at <strong class="text-white">UTeM</strong> after completing my Diploma in IT at <strong class="text-white">PSMZA</strong>.
+          </p>
+
+          <p class="mt-4 text-sm sm:text-base leading-relaxed text-slate-300">
+            My interest sits right where visual design meets software engineering—turning raw ideas into clean Figma prototypes, testing them with real users, and bringing them to life in code.
+          </p>
+
+          <!-- Personal Highlights / Beyond Code Strip -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-white/10 bg-navyCard/80 p-4">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-sakura">Hometown Pride</div>
+              <div class="mt-1 font-display text-base font-bold text-white">Sungai Petani, Kedah</div>
+              <p class="mt-1 text-xs text-slate-400">Bringing northern warmth and resilience into every team project.</p>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-navyCard/80 p-4">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-sakura">Community &amp; Mentoring</div>
+              <div class="mt-1 font-display text-base font-bold text-white">FTMK Peer Mentor</div>
+              <p class="mt-1 text-xs text-slate-400">Helping juniors navigate web development, Git workflows &amp; UI basics.</p>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-navyCard/80 p-4">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-sakura">Academic Path</div>
+              <div class="mt-1 font-display text-base font-bold text-white">UTeM &amp; PSMZA</div>
+              <p class="mt-1 text-xs text-slate-400">Software Development degree backed by a strong IT diploma foundation.</p>
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-navyCard/80 p-4">
+              <div class="font-mono text-[11px] uppercase tracking-wider text-sakura">Availability</div>
+              <div class="mt-1 font-display text-base font-bold text-white">24-Week Internship</div>
+              <p class="mt-1 text-xs text-slate-400">Ready to contribute to UI/UX, front-end, or full-stack teams.</p>
+            </div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="contact.html"
+              class="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-sakura to-roseGlow px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-roseGlow/40 transition hover:scale-105">
+              <span>Request CV</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="academics.html"
+              class="inline-flex items-center gap-2 rounded-full border border-sakura/50 bg-navyCard/80 px-6 py-3.5 text-sm font-semibold text-sakuraSoft hover:border-sakura hover:text-white transition">
+              <span>Academic Journey</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Multi-Photo Glowing Gallery Collage (6 cols) -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl border border-sakura/30 bg-navyCard/80 p-4 sm:p-5 backdrop-blur-md neon-shadow">
+            <!-- Top Gallery Bar -->
+            <div class="mb-3 flex items-center justify-between font-mono text-[11px] text-sakuraSoft">
+              <span id="gallery-caption">🌸 FIG 01 · FARISYA NUR'AIN</span>
+              <span class="text-slate-400">CLICK FRAME TO FOCUS</span>
+            </div>
+
+            <!-- Bento Photo Grid -->
+            <div class="grid grid-cols-12 gap-3">
+              <!-- Main Glowing Portrait -->
+              <div class="col-span-12 sm:col-span-8 relative overflow-hidden rounded-2xl border border-sakura/40 bg-midnight aspect-[4/5] group">
+                <div class="absolute inset-0 bg-gradient-to-t from-sakura/30 via-transparent to-transparent z-10 pointer-events-none"></div>
+                <img
+                  id="gallery-main-img"
+                  src="public/images/farisya-profile.png"
+                  alt="Farisya Nur Ain binti Ahmad Fais"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x750/12192C/FF4D8D?text=Farisya+01';"
+                  class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+
+              <!-- 3 Thumbnails Column -->
+              <div class="col-span-12 sm:col-span-4 grid grid-cols-3 sm:grid-cols-1 gap-3">
+                <button type="button" data-index="0"
+                  class="gallery-thumb relative aspect-square sm:aspect-[4/3] overflow-hidden rounded-xl border-2 border-sakura transition-all cursor-pointer">
+                  <img src="public/images/farisya-profile.png"
+                    onerror="this.onerror=null; this.src='https://placehold.co/300x225/12192C/FF4D8D?text=01';"
+                    alt="Photo 01" class="h-full w-full object-cover" />
+                  <span class="absolute top-1.5 left-1.5 rounded bg-midnight/80 px-1.5 py-0.5 font-mono text-[9px] text-sakura">01</span>
+                </button>
+
+                <button type="button" data-index="1"
+                  class="gallery-thumb relative aspect-square sm:aspect-[4/3] overflow-hidden rounded-xl border border-white/15 opacity-75 hover:opacity-100 transition-all cursor-pointer">
+                  <img src="public/images/farisya-2.png"
+                    onerror="this.onerror=null; this.src='https://placehold.co/300x225/12192C/FF4D8D?text=02';"
+                    alt="Photo 02" class="h-full w-full object-cover" />
+                  <span class="absolute top-1.5 left-1.5 rounded bg-midnight/80 px-1.5 py-0.5 font-mono text-[9px] text-sakura">02</span>
+                </button>
+
+                <button type="button" data-index="2"
+                  class="gallery-thumb relative aspect-square sm:aspect-[4/3] overflow-hidden rounded-xl border border-white/15 opacity-75 hover:opacity-100 transition-all cursor-pointer">
+                  <img src="public/images/farisya-3.png"
+                    onerror="this.onerror=null; this.src='https://placehold.co/300x225/12192C/FF4D8D?text=03';"
+                    alt="Photo 03" class="h-full w-full object-cover" />
+                  <span class="absolute top-1.5 left-1.5 rounded bg-midnight/80 px-1.5 py-0.5 font-mono text-[9px] text-sakura">03</span>
+                </button>
+              </div>
+
+              <!-- Wide Bottom Frame -->
+              <button type="button" data-index="3"
+                class="gallery-thumb col-span-12 relative h-24 sm:h-28 overflow-hidden rounded-xl border border-white/15 opacity-85 hover:opacity-100 transition-all cursor-pointer text-left">
+                <img src="public/images/farisya-4.png"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x240/12192C/FF4D8D?text=04+%C2%B7+Sungai+Petani+to+UTeM';"
+                  alt="Photo 04" class="h-full w-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-r from-midnight/85 via-midnight/40 to-transparent"></div>
+                <span class="absolute bottom-2.5 left-3.5 font-mono text-[11px] text-sakuraSoft">
+                  04 · SUNGAI PETANI, KEDAH &rarr; MELAKA
+                </span>
+              </button>
+            </div>
+
+            <!-- Prev/Next Controls -->
+            <div class="mt-3.5 flex items-center justify-between font-mono text-xs text-slate-400">
+              <span>GALLERY ARCHIVE (04)</span>
+              <div class="flex gap-2">
+                <button id="gallery-prev" type="button"
+                  class="rounded-full border border-sakura/40 px-3 py-1 text-sakuraSoft hover:bg-sakura hover:text-white transition cursor-pointer">
+                  &larr; Prev
+                </button>
+                <button id="gallery-next" type="button"
+                  class="rounded-full border border-sakura/40 px-3 py-1 text-sakuraSoft hover:bg-sakura hover:text-white transition cursor-pointer">
+                  Next &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. PHILOSOPHY & MISSION SPOTLIGHT (With Glowing Sakura Fan) -->
+    <section class="mx-auto max-w-6xl px-6 py-16 sm:py-24 border-t border-white/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Left Text (4 cols) -->
+        <div class="lg:col-span-4">
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-sakura">DESIGN MINDSET</span>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold">
+            🌸 How I <span class="text-sakura neon-text">Work</span> 🌸
+          </h2>
+          <p class="mt-4 text-sm sm:text-base leading-relaxed text-slate-300">
+            Good software shouldn't feel intimidating. I focus on clear visual hierarchy, early user testing, and structured code so every screen feels effortless.
+          </p>
+        </div>
+
+        <!-- Center Glowing Sakura Fan Emblem (4 cols) -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="relative flex items-center justify-center animate-float">
+            <div class="absolute h-64 w-64 rounded-full bg-sakura/30 blur-3xl"></div>
+            <svg viewBox="0 0 320 240" class="relative w-72 sm:w-80 drop-shadow-[0_0_25px_rgba(255,77,141,0.65)]" aria-hidden="true">
+              <defs>
+                <linearGradient id="fanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFD1E3" />
+                  <stop offset="55%" stop-color="#FF6BA3" />
+                  <stop offset="100%" stop-color="#C9185B" />
+                </linearGradient>
+              </defs>
+              <path d="M160,180 L25,110 A150,150 0 0,1 295,110 Z" fill="url(#fanGrad)" stroke="#FF9EC4" stroke-width="1.5" />
+              <g stroke="#8A113E" stroke-width="1.2" opacity="0.45">
+                <line x1="160" y1="180" x2="50" y2="85" />
+                <line x1="160" y1="180" x2="85" y2="62" />
+                <line x1="160" y1="180" x2="122" y2="48" />
+                <line x1="160" y1="180" x2="160" y2="43" />
+                <line x1="160" y1="180" x2="198" y2="48" />
+                <line x1="160" y1="180" x2="235" y2="62" />
+                <line x1="160" y1="180" x2="270" y2="85" />
+              </g>
+              <circle cx="115" cy="95" r="7" fill="#FFF0F6" />
+              <circle cx="132" cy="82" r="5" fill="#FFE0ED" />
+              <circle cx="195" cy="88" r="8" fill="#FFF0F6" />
+              <circle cx="215" cy="104" r="6" fill="#FFE0ED" />
+              <path d="M105,148 A62,62 0 0,1 215,148 L160,185 Z" fill="#2A0B18" />
+              <line x1="160" y1="185" x2="160" y2="232" stroke="#FF4D8D" stroke-width="3" stroke-linecap="round" />
+              <circle cx="160" cy="196" r="5" fill="#FFD1E3" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Cards: My Philosophy & The Mission (4 cols) -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="rounded-2xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 card-glow">
+            <h3 class="font-display text-lg font-bold text-sakura">My Philosophy</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Blending human-centered HCI principles with modern web technologies to create intuitive, accessible, and delightful user experiences.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 card-glow">
+            <h3 class="font-display text-lg font-bold text-sakura">The Mission</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Transforming complex system requirements into clean, responsive, and reliable digital solutions that help real communities.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE SKILLS & TECHNOLOGIES SECTION -->
+    <section class="mx-auto max-w-6xl px-6 pb-24">
+      <div class="text-center">
+        <h2 class="font-display text-3xl sm:text-4xl font-bold">
+          🌸 <span class="text-sakura neon-text">Technical Skills</span> 🌸
+        </h2>
+        <p class="mt-2 text-sm text-slate-400">
+          Filter by category or explore the full stack I have learned and applied
+        </p>
+
+        <!-- Interactive Skill Filter Pills -->
+        <div class="mt-6 flex flex-wrap justify-center gap-2.5 font-mono text-xs" role="tablist" aria-label="Filter skills">
+          <button type="button" data-filter="all"
+            class="skill-filter-btn rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-2 font-bold text-white shadow shadow-roseGlow/30 cursor-pointer transition">
+            All Stack
+          </button>
+          <button type="button" data-filter="web"
+            class="skill-filter-btn rounded-full border border-sakura/40 bg-navyCard px-4 py-2 text-sakuraSoft hover:border-sakura hover:text-white cursor-pointer transition">
+            Web &amp; CMS
+          </button>
+          <button type="button" data-filter="programming"
+            class="skill-filter-btn rounded-full border border-sakura/40 bg-navyCard px-4 py-2 text-sakuraSoft hover:border-sakura hover:text-white cursor-pointer transition">
+            Programming &amp; SQL
+          </button>
+          <button type="button" data-filter="design"
+            class="skill-filter-btn rounded-full border border-sakura/40 bg-navyCard px-4 py-2 text-sakuraSoft hover:border-sakura hover:text-white cursor-pointer transition">
+            UI/UX &amp; Workflow
+          </button>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Web & CMS -->
+        <article data-category="web" class="skill-card rounded-2xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 card-glow">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-white">Web &amp; CMS</h3>
+            <span class="font-mono text-xs font-semibold text-sakura">01</span>
+          </div>
+          <p class="mt-1 font-mono text-xs text-slate-400">Front-End &amp; Dynamic Sites</p>
+          <p class="mt-4 text-sm leading-relaxed text-slate-300">
+            Crafting responsive layouts, interactive interfaces, and custom content-managed websites.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">HTML</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Tailwind CSS</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">JavaScript</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">PHP</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">WordPress</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Programming & Data -->
+        <article data-category="programming" class="skill-card rounded-2xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 card-glow">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-white">Programming &amp; SQL</h3>
+            <span class="font-mono text-xs font-semibold text-sakura">02</span>
+          </div>
+          <p class="mt-1 font-mono text-xs text-slate-400">Software Logic &amp; Databases</p>
+          <p class="mt-4 text-sm leading-relaxed text-slate-300">
+            Object-oriented programming, data structures, and relational database design and queries.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Java</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">C++</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">SQL</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">MySQL</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">OOP</span>
+          </div>
+        </article>
+
+        <!-- Card 3: UI/UX & Workflow -->
+        <article data-category="design" class="skill-card rounded-2xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 card-glow">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-white">UI/UX &amp; Workflow</h3>
+            <span class="font-mono text-xs font-semibold text-sakura">03</span>
+          </div>
+          <p class="mt-1 font-mono text-xs text-slate-400">Design Systems &amp; Collaboration</p>
+          <p class="mt-4 text-sm leading-relaxed text-slate-300">
+            Wireframing prototypes, running SUS usability evaluations, and managing version control.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Figma</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">GitHub</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Git</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">Prototyping</span>
+            <span class="rounded-full bg-sakura/15 border border-sakura/30 px-3 py-1 font-mono text-xs text-sakuraSoft">SUS Testing</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Page Navigation -->
+    <nav aria-label="Page sequence" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-6 py-10">
+      <a href="index.html"
+        class="inline-flex items-center gap-2 rounded-full border border-sakura/40 bg-navyCard px-6 py-3 text-sm font-semibold text-sakuraSoft hover:border-sakura hover:text-white transition">
+        &larr; Previous: Home
+      </a>
+      <a href="academics.html"
+        class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sakura to-roseGlow px-7 py-3 text-sm font-bold text-white shadow-lg shadow-roseGlow/30 hover:scale-105 transition">
+        Next: Academic History &rarr;
+      </a>
+    </nav>
+
+  </main>
+
+  <footer class="relative z-20 border-t border-white/10 bg-navyCard/60 py-7 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6">
+      <span class="font-mono">&copy; 2026 Farisya Nur'Ain · UTeM Digital Portfolio</span>
+      <div class="flex flex-wrap gap-5 font-mono">
+        <a href="index.html" class="hover:text-sakura transition">Home</a>
+        <a href="about.html" class="text-sakura font-semibold">About</a>
+        <a href="academics.html" class="hover:text-sakura transition">Academics</a>
+        <a href="works.html" class="hover:text-sakura transition">Projects</a>
+        <a href="experience.html" class="hover:text-sakura transition">Experience</a>
+        <a href="contact.html" class="hover:text-sakura transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>

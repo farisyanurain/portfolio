@@ -1,0 +1,978 @@
+(function () {
+  'use strict';
+  const page = window.location.pathname.split('/').pop().toLowerCase();
+  const initializers = {
+    'about.html': function () {
+      document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileBtn.addEventListener('click', () => {
+              const isHidden = mobileNav.classList.contains('hidden');
+              mobileNav.classList.toggle('hidden');
+              mobileBtn.setAttribute('aria-expanded', isHidden);
+            });
+      
+            // 2. Interactive Skill Category Filter
+            const filterBtns = document.querySelectorAll('.skill-filter-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+            const skillsGrid = document.getElementById('skills-grid');
+      
+            filterBtns.forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+      
+                filterBtns.forEach((b) => {
+                  b.className = 'skill-filter-btn rounded-full border border-sakura/40 bg-navyCard px-4 py-2 text-sakuraSoft hover:border-sakura hover:text-white cursor-pointer transition';
+                });
+                btn.className = 'skill-filter-btn rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-2 font-bold text-white shadow shadow-roseGlow/30 cursor-pointer transition';
+      
+                if (filter === 'all') {
+                  skillsGrid.classList.remove('md:grid-cols-1', 'max-w-xl', 'mx-auto');
+                  skillsGrid.classList.add('md:grid-cols-3');
+                } else {
+                  skillsGrid.classList.remove('md:grid-cols-3');
+                  skillsGrid.classList.add('md:grid-cols-1', 'max-w-xl', 'mx-auto');
+                }
+      
+                skillCards.forEach((card) => {
+                  if (filter === 'all' || card.dataset.category === filter) {
+                    card.classList.remove('hidden');
+                  } else {
+                    card.classList.add('hidden');
+                  }
+                });
+              });
+            });
+      
+            // 3. Multi-Photo Gallery Switcher
+            const photos = [
+              {
+                src: 'public/images/farisya-profile.png',
+                fallback: 'https://placehold.co/600x750/12192C/FF4D8D?text=Farisya+01',
+                caption: "🌸 FIG 01 · FARISYA NUR'AIN"
+              },
+              {
+                src: 'public/images/farisya-2.png',
+                fallback: 'https://placehold.co/600x750/12192C/FF4D8D?text=Farisya+02',
+                caption: '🌸 FIG 02 · CAMPUS & STUDIO'
+              },
+              {
+                src: 'public/images/farisya-3.png',
+                fallback: 'https://placehold.co/600x750/12192C/FF4D8D?text=Farisya+03',
+                caption: '🌸 FIG 03 · PROJECT SHOWCASE'
+              },
+              {
+                src: 'public/images/farisya-4.png',
+                fallback: 'https://placehold.co/600x750/12192C/FF4D8D?text=Farisya+04',
+                caption: '🌸 FIG 04 · SUNGAI PETANI, KEDAH'
+              }
+            ];
+      
+            let currentPhoto = 0;
+            const mainImg = document.getElementById('gallery-main-img');
+            const captionEl = document.getElementById('gallery-caption');
+            const thumbs = document.querySelectorAll('.gallery-thumb');
+      
+            function updateGallery(index) {
+              currentPhoto = (index + photos.length) % photos.length;
+              const item = photos[currentPhoto];
+              mainImg.onerror = function () {
+                this.onerror = null;
+                this.src = item.fallback;
+              };
+              mainImg.src = item.src;
+              captionEl.textContent = item.caption;
+      
+              thumbs.forEach((btn, idx) => {
+                if (idx === currentPhoto) {
+                  btn.classList.remove('border', 'border-white/15', 'opacity-75');
+                  btn.classList.add('border-2', 'border-sakura', 'opacity-100');
+                } else {
+                  btn.classList.remove('border-2', 'border-sakura', 'opacity-100');
+                  btn.classList.add('border', 'border-white/15', 'opacity-75');
+                }
+              });
+            }
+      
+            thumbs.forEach((btn) => {
+              btn.addEventListener('click', () => updateGallery(Number(btn.dataset.index)));
+            });
+            document.getElementById('gallery-prev').addEventListener('click', () => updateGallery(currentPhoto - 1));
+            document.getElementById('gallery-next').addEventListener('click', () => updateGallery(currentPhoto + 1));
+      
+            // 4. Falling Sakura Petals Animation
+            const canvas = document.getElementById('sakura-canvas');
+            const ctx = canvas.getContext('2d');
+            let petals = [];
+      
+            function resizeCanvas() {
+              canvas.width = window.innerWidth;
+              canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+      
+            for (let i = 0; i < 26; i++) {
+              petals.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 4 + 2.5,
+                speedY: Math.random() * 0.9 + 0.4,
+                speedX: Math.random() * 0.6 - 0.3,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.03
+              });
+            }
+      
+            function animatePetals() {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              petals.forEach((p) => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.angle) * 0.3;
+                p.angle += p.spin;
+                if (p.y > canvas.height + 10) {
+                  p.y = -10;
+                  p.x = Math.random() * canvas.width;
+                }
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                ctx.fillStyle = 'rgba(255, 118, 168, 0.55)';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              });
+              requestAnimationFrame(animatePetals);
+            }
+            animatePetals();
+          });
+    },
+    'academics.html': function () {
+      document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileBtn.addEventListener('click', () => {
+              const isHidden = mobileNav.classList.contains('hidden');
+              mobileNav.classList.toggle('hidden');
+              mobileBtn.setAttribute('aria-expanded', isHidden);
+            });
+      
+            // 2. Academic Section Tabs (Timeline / UTeM Coursework / Honours Summary)
+            const tabBtns = document.querySelectorAll('.acad-tab-btn');
+            const panels = document.querySelectorAll('.acad-panel');
+      
+            tabBtns.forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const target = btn.dataset.tabTarget;
+      
+                tabBtns.forEach((b) => {
+                  b.className = 'acad-tab-btn cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-semibold text-sakuraSoft hover:text-white transition';
+                });
+                btn.className = 'acad-tab-btn cursor-pointer rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-1.5 font-mono text-xs font-bold text-white shadow shadow-roseGlow/30 transition';
+      
+                panels.forEach((p) => {
+                  if (p.id === `panel-${target}`) {
+                    p.classList.remove('hidden');
+                  } else {
+                    p.classList.add('hidden');
+                  }
+                });
+              });
+            });
+      
+            // 3. Certificate PDF Preview Modal
+            const backdrop = document.getElementById('cert-modal-backdrop');
+            const frame = document.getElementById('cert-modal-frame');
+            const modalTitle = document.getElementById('cert-modal-title');
+            const externalLink = document.getElementById('cert-modal-external');
+            const closeBtn = document.getElementById('cert-modal-close');
+      
+            function closeModal() {
+              backdrop.classList.add('hidden');
+              backdrop.classList.remove('flex');
+              backdrop.setAttribute('aria-hidden', 'true');
+              frame.src = '';
+            }
+      
+            document.querySelectorAll('[data-open-cert]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const url = btn.getAttribute('data-open-cert');
+                const title = btn.getAttribute('data-cert-title') || 'Certificate Preview';
+                modalTitle.textContent = title;
+                externalLink.href = url;
+                frame.src = url;
+                backdrop.classList.remove('hidden');
+                backdrop.classList.add('flex');
+                backdrop.setAttribute('aria-hidden', 'false');
+              });
+            });
+      
+            closeBtn.addEventListener('click', closeModal);
+            backdrop.addEventListener('click', (e) => {
+              if (e.target === backdrop) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) closeModal();
+            });
+      
+            // 4. Falling Sakura Petals Canvas
+            const canvas = document.getElementById('sakura-canvas');
+            const ctx = canvas.getContext('2d');
+            let petals = [];
+      
+            function resizeCanvas() {
+              canvas.width = window.innerWidth;
+              canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+      
+            for (let i = 0; i < 26; i++) {
+              petals.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 4 + 2.5,
+                speedY: Math.random() * 0.9 + 0.4,
+                speedX: Math.random() * 0.6 - 0.3,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.03
+              });
+            }
+      
+            function animatePetals() {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              petals.forEach((p) => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.angle) * 0.3;
+                p.angle += p.spin;
+                if (p.y > canvas.height + 10) {
+                  p.y = -10;
+                  p.x = Math.random() * canvas.width;
+                }
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                ctx.fillStyle = 'rgba(255, 118, 168, 0.55)';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              });
+              requestAnimationFrame(animatePetals);
+            }
+            animatePetals();
+          });
+    },
+    'contact.html': function () {
+      document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileBtn.addEventListener('click', () => {
+              const isHidden = mobileNav.classList.contains('hidden');
+              mobileNav.classList.toggle('hidden');
+              mobileBtn.setAttribute('aria-expanded', isHidden);
+            });
+      
+            // 2. One-Click Copy to Clipboard (using execCommand for iFrame compatibility)
+            document.querySelectorAll('.copy-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const text = btn.dataset.copy;
+                const originalLabel = btn.textContent;
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                  document.execCommand('copy');
+                  btn.textContent = 'Copied! ✓';
+                  btn.classList.add('bg-sakura', 'text-white');
+                  setTimeout(() => {
+                    btn.textContent = originalLabel;
+                    btn.classList.remove('bg-sakura', 'text-white');
+                  }, 2000);
+                } catch (err) {
+                  btn.textContent = text;
+                }
+                document.body.removeChild(tempInput);
+              });
+            });
+      
+            // 3. Topic Pill Selector
+            const topicPills = document.querySelectorAll('.topic-pill');
+            const topicInput = document.getElementById('inquiry-topic');
+      
+            topicPills.forEach((pill) => {
+              pill.addEventListener('click', () => {
+                topicInput.value = pill.dataset.topic;
+                topicPills.forEach((p) => {
+                  p.className = 'topic-pill cursor-pointer rounded-full border border-sakura/40 bg-midnight px-4 py-1.5 font-mono text-xs text-sakuraSoft hover:border-sakura hover:text-white transition';
+                });
+                pill.className = 'topic-pill cursor-pointer rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-1.5 font-mono text-xs font-bold text-white shadow shadow-roseGlow/30 transition';
+              });
+            });
+      
+            // 4. Form Validation & Mailto Builder
+            const form = document.getElementById('portfolio-contact-form');
+            const errorBox = document.getElementById('form-error');
+            const successBox = document.getElementById('form-success');
+            const successText = document.getElementById('form-success-text');
+            const mailtoBtn = document.getElementById('mailto-launch-btn');
+            const resetBtn = document.getElementById('reset-form-btn');
+      
+            form.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const name = document.getElementById('sender-name').value.trim();
+              const email = document.getElementById('sender-email').value.trim();
+              const org = document.getElementById('sender-org').value.trim();
+              const message = document.getElementById('sender-message').value.trim();
+              const topic = topicInput.value;
+      
+              const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      
+              if (!name || !emailValid || !message) {
+                errorBox.classList.remove('hidden');
+                successBox.classList.add('hidden');
+                return;
+              }
+      
+              errorBox.classList.add('hidden');
+              const subject = encodeURIComponent(`[Portfolio · ${topic}] From ${name}${org ? ` (${org})` : ''}`);
+              const body = encodeURIComponent(
+                `Hi Farisya,\n\nName: ${name}\nEmail: ${email}\nOrganization: ${org || 'N/A'}\nTopic: ${topic}\n\nMessage:\n${message}`
+              );
+      
+              mailtoBtn.href = `mailto:farisyanurain69@gmail.com?subject=${subject}&body=${body}`;
+              successText.textContent = `Thanks, ${name}! Your "${topic}" message is prepared. Click below to send via your email app or reach out on WhatsApp.`;
+              successBox.classList.remove('hidden');
+            });
+      
+            resetBtn.addEventListener('click', () => {
+              form.reset();
+              successBox.classList.add('hidden');
+              errorBox.classList.add('hidden');
+            });
+      
+            // 5. Falling Sakura Petals Canvas
+            const canvas = document.getElementById('sakura-canvas');
+            const ctx = canvas.getContext('2d');
+            let petals = [];
+      
+            function resizeCanvas() {
+              canvas.width = window.innerWidth;
+              canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+      
+            for (let i = 0; i < 26; i++) {
+              petals.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 4 + 2.5,
+                speedY: Math.random() * 0.9 + 0.4,
+                speedX: Math.random() * 0.6 - 0.3,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.03
+              });
+            }
+      
+            function animatePetals() {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              petals.forEach((p) => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.angle) * 0.3;
+                p.angle += p.spin;
+                if (p.y > canvas.height + 10) {
+                  p.y = -10;
+                  p.x = Math.random() * canvas.width;
+                }
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                ctx.fillStyle = 'rgba(255, 118, 168, 0.55)';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              });
+              requestAnimationFrame(animatePetals);
+            }
+            animatePetals();
+          });
+    },
+    'experience.html': function () {
+      document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileBtn.addEventListener('click', () => {
+              const isHidden = mobileNav.classList.contains('hidden');
+              mobileNav.classList.toggle('hidden');
+              mobileBtn.setAttribute('aria-expanded', isHidden);
+            });
+      
+            // 2. Experience Filter Pills
+            const filterBtns = document.querySelectorAll('.exp-filter-btn');
+            const expCards = document.querySelectorAll('.exp-card');
+      
+            filterBtns.forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const filter = btn.dataset.expFilter;
+                filterBtns.forEach((b) => {
+                  b.className = 'exp-filter-btn cursor-pointer rounded-full border border-sakura/40 bg-navyCard px-4 py-2 text-sakuraSoft hover:border-sakura hover:text-white transition';
+                });
+                btn.className = 'exp-filter-btn cursor-pointer rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-2 font-bold text-white shadow shadow-roseGlow/30 transition';
+      
+                expCards.forEach((card) => {
+                  if (filter === 'all' || card.dataset.expCat === filter) {
+                    card.classList.remove('hidden');
+                  } else {
+                    card.classList.add('hidden');
+                  }
+                });
+              });
+            });
+      
+            // 3. Falling Sakura Petals Canvas
+            const canvas = document.getElementById('sakura-canvas');
+            const ctx = canvas.getContext('2d');
+            let petals = [];
+      
+            function resizeCanvas() {
+              canvas.width = window.innerWidth;
+              canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+      
+            for (let i = 0; i < 26; i++) {
+              petals.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 4 + 2.5,
+                speedY: Math.random() * 0.9 + 0.4,
+                speedX: Math.random() * 0.6 - 0.3,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.03
+              });
+            }
+      
+            function animatePetals() {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              petals.forEach((p) => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.angle) * 0.3;
+                p.angle += p.spin;
+                if (p.y > canvas.height + 10) {
+                  p.y = -10;
+                  p.x = Math.random() * canvas.width;
+                }
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                ctx.fillStyle = 'rgba(255, 118, 168, 0.55)';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              });
+              requestAnimationFrame(animatePetals);
+            }
+            animatePetals();
+          });
+    },
+    'index.html': function () {
+      document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileBtn.addEventListener('click', () => {
+              const isHidden = mobileNav.classList.contains('hidden');
+              mobileNav.classList.toggle('hidden');
+              mobileBtn.setAttribute('aria-expanded', isHidden);
+            });
+      
+            // 2. Quick Contact Toggle
+            const contactToggle = document.getElementById('quick-contact-toggle');
+            const contactPanel = document.getElementById('quick-contact-panel');
+            const contactBtnText = document.getElementById('quick-contact-btn-text');
+      
+            contactToggle.addEventListener('click', () => {
+              const isHidden = contactPanel.hasAttribute('hidden');
+              if (isHidden) {
+                contactPanel.removeAttribute('hidden');
+                contactToggle.setAttribute('aria-expanded', 'true');
+                contactBtnText.textContent = 'Close';
+              } else {
+                contactPanel.setAttribute('hidden', '');
+                contactToggle.setAttribute('aria-expanded', 'false');
+                contactBtnText.textContent = 'Connect';
+              }
+            });
+      
+            // 3. Typewriter Role Animation
+            const roles = ['Software Developer', 'UI/UX Designer', 'Web Creator', 'Problem Solver'];
+            const typedEl = document.getElementById('typed-role');
+            let roleIdx = 0;
+            let charIdx = 0;
+            let isDeleting = false;
+      
+            function typeLoop() {
+              const current = roles[roleIdx];
+              if (!isDeleting) {
+                typedEl.textContent = current.substring(0, charIdx + 1);
+                charIdx++;
+                if (charIdx === current.length) {
+                  isDeleting = true;
+                  setTimeout(typeLoop, 1600);
+                  return;
+                }
+              } else {
+                typedEl.textContent = current.substring(0, charIdx - 1);
+                charIdx--;
+                if (charIdx === 0) {
+                  isDeleting = false;
+                  roleIdx = (roleIdx + 1) % roles.length;
+                }
+              }
+              setTimeout(typeLoop, isDeleting ? 55 : 95);
+            }
+            typeLoop();
+      
+            // 4. Falling Sakura Petals Canvas
+            const canvas = document.getElementById('sakura-canvas');
+            const ctx = canvas.getContext('2d');
+            let petals = [];
+      
+            function resizeCanvas() {
+              canvas.width = window.innerWidth;
+              canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+      
+            for (let i = 0; i < 26; i++) {
+              petals.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 4 + 2.5,
+                speedY: Math.random() * 0.9 + 0.4,
+                speedX: Math.random() * 0.6 - 0.3,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.03
+              });
+            }
+      
+            function animatePetals() {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              petals.forEach((p) => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.angle) * 0.3;
+                p.angle += p.spin;
+                if (p.y > canvas.height + 10) {
+                  p.y = -10;
+                  p.x = Math.random() * canvas.width;
+                }
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                ctx.fillStyle = 'rgba(255, 118, 168, 0.55)';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              });
+              requestAnimationFrame(animatePetals);
+            }
+            animatePetals();
+          });
+    },
+    'works.html': function () {
+      document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            mobileBtn.addEventListener('click', () => {
+              const isHidden = mobileNav.classList.contains('hidden');
+              mobileNav.classList.toggle('hidden');
+              mobileBtn.setAttribute('aria-expanded', isHidden);
+            });
+      
+            // 2. Category Filter Bar
+            const filterBtns = document.querySelectorAll('.work-filter-btn');
+            const workCards = document.querySelectorAll('.work-card');
+      
+            filterBtns.forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterBtns.forEach((b) => {
+                  b.className = 'work-filter-btn cursor-pointer rounded-full border border-sakura/40 bg-navyCard px-5 py-2.5 font-semibold text-sakuraSoft hover:border-sakura hover:text-white transition';
+                });
+                btn.className = 'work-filter-btn cursor-pointer rounded-full bg-gradient-to-r from-sakura to-roseGlow px-5 py-2.5 font-bold text-white shadow shadow-roseGlow/30 transition';
+      
+                workCards.forEach((card) => {
+                  if (filter === 'all' || card.dataset.category === filter) {
+                    card.classList.remove('hidden');
+                  } else {
+                    card.classList.add('hidden');
+                  }
+                });
+              });
+            });
+      
+            // 3. Case Study Data (Includes Project Screenshots!)
+            const caseStudies = {
+              'utem-elderly-home': {
+                category: 'UTeM · Workshop 1 (2025)',
+                title: 'Elderly Home Management System',
+                summary: 'Centralized caregiving platform built to digitize resident health logs, medication schedules, and family visitation updates.',
+                images: [
+                  { src: 'public/images/WORKSHOP%201/elderlyhome.png', label: 'System Cover & Dashboard' }
+                ],
+                stages: {
+                  wireframe: {
+                    label: '1. Low-Fidelity Wireframe & Workflow',
+                    notes: 'Mapped daily nurse shift handovers and family inquiry flows to eliminate repetitive paper forms.',
+                    visual: 'Role-based sitemap separating Caregiver Shift Logs, Admin Inventory, and Family Portal.'
+                  },
+                  hifi: {
+                    label: '2. High-Fidelity Interface',
+                    notes: 'Designed high-contrast status badges for medication alerts and quick one-click resident vital entries.',
+                    visual: 'Responsive PHP & MySQL dashboard with clear visual priority for urgent care reminders.'
+                  },
+                  metrics: {
+                    label: '3. Workshop 1 Outcomes',
+                    notes: 'Demonstrated end-to-end CRUD records, resident profile tracking, and streamlined family reporting.',
+                    visual: 'Reduced simulated daily record lookup time from manual binder searches to under 5 seconds.'
+                  }
+                }
+              },
+              'spbbt-mpd': {
+                category: 'FYP · Politeknik PSMZA (Jury’s Choice Winner)',
+                title: 'SPPBT Majlis Perbandaran Dungun',
+                summary: 'Sistem Penyewaan Tanah & Premis built in collaboration with Majlis Perbandaran Dungun to modernize municipal rental applications.',
+                images: [
+                  { src: 'public/images/FYP/SEWAAN%20MPD.png', label: 'Portal Landing & Rental UI' },
+                  { src: 'public/images/FYP/3230a069-3a6d-48f6-a9d0-f67b93877e64.jpg', label: 'Live System Assessment Demo' }
+                ],
+                stages: {
+                  wireframe: {
+                    label: '1. Information Architecture & Stakeholder Mapping',
+                    notes: 'Interviewed MPD officers to structure public lot browsing, applicant document uploads, and officer approval queues.',
+                    visual: 'Dual-track user flow for Public Applicants and Municipal Officers.'
+                  },
+                  hifi: {
+                    label: '2. High-Fidelity Web Portal',
+                    notes: 'Built a clean, trustworthy municipal interface with clear lot availability status and step-by-step application tracking.',
+                    visual: 'Live database-backed rental catalog with automated status notifications.'
+                  },
+                  metrics: {
+                    label: '3. Exhibition & Jury Recognition',
+                    notes: 'Awarded Projek Pilihan Juri (Kolaborasi) at JTMK PSMZA for real-world industry readiness and usability.',
+                    visual: 'Winner of Jury’s Choice Collaboration Award at PSMZA FYP Exhibition.'
+                  }
+                }
+              },
+              'utem-campus-nav': {
+                category: 'UTeM · HCI & Mobile UI (2025)',
+                title: 'UTeM Smart Campus Wayfinder',
+                summary: 'Mobile campus navigation and shuttle ETA prototype designed to help new FTMK students locate lecture halls and labs quickly.',
+                images: [],
+                stages: {
+                  wireframe: {
+                    label: '1. User Journey & Low-Fi Wireframes',
+                    notes: 'Conducted quick hallway interviews with first-year students struggling to find labs across FTMK blocks.',
+                    visual: '3-tap destination search wireframe with indoor floor-level landmarks.'
+                  },
+                  hifi: {
+                    label: '2. High-Fi Figma Prototype',
+                    notes: 'Applied Fitts’s Law for thumb-friendly bottom navigation and live shuttle countdown cards.',
+                    visual: 'Interactive Figma prototype with color-coded faculty zones and walking time estimates.'
+                  },
+                  metrics: {
+                    label: '3. SUS Usability Evaluation',
+                    notes: 'Tested with 12 UTeM peers using System Usability Scale (SUS) tasks.',
+                    visual: 'Achieved an 88.5 SUS score with 100% task completion rate.'
+                  }
+                }
+              },
+              'utem-clinic-queue': {
+                category: 'UTeM · Interactive Systems (2024)',
+                title: 'Pusat Kesihatan Queue System',
+                summary: 'Digital queue ticket issuer and waiting-room status screen designed to reduce clinic congestion.',
+                images: [],
+                stages: {
+                  wireframe: {
+                    label: '1. Heuristic Audit & Kiosk Flow',
+                    notes: 'Evaluated traditional paper slip bottlenecks against Nielsen’s Visibility of System Status heuristic.',
+                    visual: '2-step touch kiosk flow: Select Visit Type -> Receive Digital Ticket & Live Queue Position.'
+                  },
+                  hifi: {
+                    label: '2. High-Contrast Waiting Display',
+                    notes: 'Designed large typographic ticket callouts legible from across the clinic waiting area.',
+                    visual: 'Real-time HTML/JS queue board with estimated wait time indicators.'
+                  },
+                  metrics: {
+                    label: '3. Usability Findings',
+                    notes: 'Eliminated uncertainty around how many patients remain ahead in the consultation queue.',
+                    visual: 'Zero user errors during kiosk touch-target testing.'
+                  }
+                }
+              },
+              'freelance-kopi-pos': {
+                category: 'Freelance Client Work (2025)',
+                title: 'Kopi & Co. Cafe POS & Menu',
+                summary: 'Tablet point-of-sale interface and mobile QR table menu crafted for an independent Melaka cafe.',
+                images: [],
+                stages: {
+                  wireframe: {
+                    label: '1. Barista Speed & Menu Grouping',
+                    notes: 'Grouped drinks by temperature and base espresso type to minimize cashier cognitive load during rush hours.',
+                    visual: 'Split-screen tablet layout: Category Grid (Left) + Live Order Receipt (Right).'
+                  },
+                  hifi: {
+                    label: '2. Touch-Optimized POS & QR Menu',
+                    notes: 'Applied Fitts’s Law with generous 48px+ touch targets for modifiers (ice level, oat milk, syrup).',
+                    visual: 'Responsive web POS + customer-facing QR menu.'
+                  },
+                  metrics: {
+                    label: '3. Client Impact',
+                    notes: 'Delivered a fast, intuitive ordering interface tailored to the cafe’s daily workflow.',
+                    visual: 'Cut average order entry taps by 35% during peak hour simulation.'
+                  }
+                }
+              },
+              'freelance-tutor-hub': {
+                category: 'Freelance Client Work (2024)',
+                title: 'StudyMate Tutoring Portal',
+                summary: 'Clean peer-tutoring discovery and session booking web interface.',
+                images: [],
+                stages: {
+                  wireframe: {
+                    label: '1. Hick’s Law Filtering',
+                    notes: 'Simplified tutor search to 3 core filters (Subject, Time Slot, Mode) to prevent choice overload.',
+                    visual: 'Focused search bar + scannable tutor availability cards.'
+                  },
+                  hifi: {
+                    label: '2. One-Page Slot Booking UI',
+                    notes: 'Designed transparent hourly rate badges and instant calendar slot confirmation.',
+                    visual: 'Mobile-first responsive booking modal.'
+                  },
+                  metrics: {
+                    label: '3. Performance & Quality',
+                    notes: 'Optimized semantic markup and lightweight assets for fast mobile loading.',
+                    visual: '98/100 Lighthouse Performance & Accessibility score.'
+                  }
+                }
+              },
+              'utem-hci-kit': {
+                category: 'UTeM · UI Engineering (2026)',
+                title: 'Accessible UI & Design Token Kit',
+                summary: 'Reusable Tailwind CSS component library engineered with strict WCAG AA contrast ratios and keyboard focus states.',
+                images: [],
+                stages: {
+                  wireframe: {
+                    label: '1. Component Inventory',
+                    notes: 'Audited common form inputs, modals, badges, and navigation bars for keyboard and screen-reader gaps.',
+                    visual: 'Token architecture for color, spacing, radius, and focus rings.'
+                  },
+                  hifi: {
+                    label: '2. Interactive Component Library',
+                    notes: 'Built accessible buttons, tabs, and modal dialogs with ARIA attributes and reduced-motion support.',
+                    visual: 'Tailwind CSS utility classes paired with semantic HTML5.'
+                  },
+                  metrics: {
+                    label: '3. Accessibility Verification',
+                    notes: 'Verified contrast ratios and tab-order navigation across desktop and mobile viewports.',
+                    visual: '100% WCAG 2.1 AA contrast compliance across all interactive states.'
+                  }
+                }
+              }
+            };
+      
+            const modalBackdrop = document.getElementById('case-modal-backdrop');
+            const modalClose = document.getElementById('case-modal-close');
+            const caseCategory = document.getElementById('case-category');
+            const caseTitle = document.getElementById('case-title');
+            const caseSummary = document.getElementById('case-summary');
+            const caseImageWrap = document.getElementById('case-image-wrap');
+            const caseActiveImg = document.getElementById('case-active-img');
+            const caseThumbs = document.getElementById('case-thumbs');
+            const stageLabel = document.getElementById('case-stage-label');
+            const stageNotes = document.getElementById('case-stage-notes');
+            const stageVisual = document.getElementById('case-stage-visual');
+            const stageBtns = document.querySelectorAll('.case-stage-btn');
+      
+            let activeStudy = null;
+      
+            function renderStage(stageKey) {
+              if (!activeStudy) return;
+              const data = activeStudy.stages[stageKey];
+              stageLabel.textContent = data.label;
+              stageNotes.textContent = data.notes;
+              stageVisual.textContent = data.visual;
+      
+              stageBtns.forEach((btn) => {
+                if (btn.dataset.stage === stageKey) {
+                  btn.className = 'case-stage-btn cursor-pointer rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-1.5 font-mono text-xs font-bold text-white transition';
+                } else {
+                  btn.className = 'case-stage-btn cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-semibold text-sakuraSoft hover:text-white transition';
+                }
+              });
+            }
+      
+            function openProject(key) {
+              activeStudy = caseStudies[key];
+              if (!activeStudy) return;
+      
+              caseCategory.textContent = activeStudy.category;
+              caseTitle.textContent = activeStudy.title;
+              caseSummary.textContent = activeStudy.summary;
+      
+              // Render images if available
+              caseThumbs.innerHTML = '';
+              if (activeStudy.images && activeStudy.images.length > 0) {
+                caseImageWrap.classList.remove('hidden');
+                caseActiveImg.src = activeStudy.images[0].src;
+                caseActiveImg.alt = activeStudy.images[0].label;
+      
+                if (activeStudy.images.length > 1) {
+                  activeStudy.images.forEach((imgObj, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] transition ${
+                      idx === 0
+                        ? 'border-sakura bg-sakura/20 text-white font-bold'
+                        : 'border-white/15 bg-midnight text-slate-300 hover:border-sakura'
+                    }`;
+                    btn.textContent = imgObj.label;
+                    btn.addEventListener('click', () => {
+                      caseActiveImg.src = imgObj.src;
+                      caseActiveImg.alt = imgObj.label;
+                      caseThumbs.querySelectorAll('button').forEach((b) => {
+                        b.className = 'cursor-pointer rounded-full border border-white/15 bg-midnight px-3 py-1 font-mono text-[11px] text-slate-300 hover:border-sakura transition';
+                      });
+                      btn.className = 'cursor-pointer rounded-full border border-sakura bg-sakura/20 px-3 py-1 font-mono text-[11px] font-bold text-white transition';
+                    });
+                    caseThumbs.appendChild(btn);
+                  });
+                }
+              } else {
+                caseImageWrap.classList.add('hidden');
+              }
+      
+              renderStage('wireframe');
+              modalBackdrop.classList.remove('hidden');
+              modalBackdrop.classList.add('flex');
+              modalBackdrop.setAttribute('aria-hidden', 'false');
+            }
+      
+            function closeProjectModal() {
+              modalBackdrop.classList.add('hidden');
+              modalBackdrop.classList.remove('flex');
+              modalBackdrop.setAttribute('aria-hidden', 'true');
+            }
+      
+            document.querySelectorAll('[data-open-project]').forEach((btn) => {
+              btn.addEventListener('click', () => openProject(btn.dataset.openProject));
+            });
+      
+            stageBtns.forEach((btn) => {
+              btn.addEventListener('click', () => renderStage(btn.dataset.stage));
+            });
+      
+            modalClose.addEventListener('click', closeProjectModal);
+            modalBackdrop.addEventListener('click', (e) => {
+              if (e.target === modalBackdrop) closeProjectModal();
+            });
+      
+            // 4. Lightbox for Exhibition Photos
+            const lbBackdrop = document.getElementById('lightbox-backdrop');
+            const lbImg = document.getElementById('lightbox-img');
+            const lbCap = document.getElementById('lightbox-caption');
+            const lbClose = document.getElementById('lightbox-close');
+      
+            function closeLightbox() {
+              lbBackdrop.classList.add('hidden');
+              lbBackdrop.classList.remove('flex');
+              lbBackdrop.setAttribute('aria-hidden', 'true');
+            }
+      
+            document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                lbImg.src = btn.dataset.lightboxSrc;
+                lbCap.textContent = btn.dataset.lightboxCap || '';
+                lbBackdrop.classList.remove('hidden');
+                lbBackdrop.classList.add('flex');
+                lbBackdrop.setAttribute('aria-hidden', 'false');
+              });
+            });
+      
+            lbClose.addEventListener('click', closeLightbox);
+            lbBackdrop.addEventListener('click', (e) => {
+              if (e.target === lbBackdrop) closeLightbox();
+            });
+      
+            document.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape') {
+                closeProjectModal();
+                closeLightbox();
+              }
+            });
+      
+            // 5. Falling Sakura Petals Canvas
+            const canvas = document.getElementById('sakura-canvas');
+            const ctx = canvas.getContext('2d');
+            let petals = [];
+      
+            function resizeCanvas() {
+              canvas.width = window.innerWidth;
+              canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+      
+            for (let i = 0; i < 26; i++) {
+              petals.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 4 + 2.5,
+                speedY: Math.random() * 0.9 + 0.4,
+                speedX: Math.random() * 0.6 - 0.3,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.03
+              });
+            }
+      
+            function animatePetals() {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              petals.forEach((p) => {
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.angle) * 0.3;
+                p.angle += p.spin;
+                if (p.y > canvas.height + 10) {
+                  p.y = -10;
+                  p.x = Math.random() * canvas.width;
+                }
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle);
+                ctx.fillStyle = 'rgba(255, 118, 168, 0.55)';
+                ctx.beginPath();
+                ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              });
+              requestAnimationFrame(animatePetals);
+            }
+            animatePetals();
+          });
+    }
+  };
+  const initializePage = initializers[page];
+  if (initializePage) initializePage();
+})();

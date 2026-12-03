@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farisya Nur'Ain · Digital Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  
+  
+</head>
+
+<body class="bg-midnight text-white font-sans antialiased selection:bg-sakura selection:text-white overflow-x-hidden flex min-h-screen flex-col relative">
+
+  <!-- Ambient Sakura Petals Canvas -->
+  <canvas id="sakura-canvas" class="pointer-events-none fixed inset-0 z-10 opacity-75" aria-hidden="true"></canvas>
+
+  <!-- Ambient Neon Radial Glows -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-28 right-8 h-[28rem] w-[28rem] rounded-full bg-sakura/20 blur-[120px] animate-glow"></div>
+    <div class="absolute top-1/2 -left-32 h-[26rem] w-[26rem] rounded-full bg-rose-600/15 blur-[120px]"></div>
+    <div class="absolute bottom-10 right-1/4 h-[22rem] w-[22rem] rounded-full bg-fuchsia-600/15 blur-[110px]"></div>
+  </div>
+
+  <!-- Floating Pill Navbar (Matching about.html & Reference) -->
+  <header class="sticky top-4 z-40 px-4 sm:px-6" data-hci="Consistency: Persistent Global Nav">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full bg-sakuraSoft/95 px-5 sm:px-7 text-midnight shadow-xl shadow-sakura/20 backdrop-blur-md">
+      <!-- Brand -->
+      <a href="index.html" class="font-display text-base sm:text-lg font-extrabold tracking-wider text-roseGlow">
+        FARISYA
+      </a>
+
+      <!-- Desktop Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:block">
+        <ul class="flex items-center gap-6 font-mono text-xs font-semibold uppercase tracking-wider text-midnight/80" data-hci="Hick's Law: 6 Clear Choices">
+          <li><a href="index.html" class="text-roseGlow border-b-2 border-roseGlow pb-0.5">Home</a></li>
+          <li><a href="about.html" class="hover:text-roseGlow transition-colors">About</a></li>
+          <li><a href="academics.html" class="hover:text-roseGlow transition-colors">Academics</a></li>
+          <li><a href="works.html" class="hover:text-roseGlow transition-colors">Projects</a></li>
+          <li><a href="experience.html" class="hover:text-roseGlow transition-colors">Experience</a></li>
+          <li><a href="contact.html" class="hover:text-roseGlow transition-colors">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Pill + Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a href="contact.html"
+          class="rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 sm:px-5 py-2 text-xs font-bold text-white shadow-md shadow-roseGlow/40 transition hover:scale-105">
+          Hire Me
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"
+          class="md:hidden rounded-full bg-midnight/10 px-3 py-1.5 font-mono text-xs font-bold text-midnight">
+          &#9776;
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobile-nav" class="hidden md:hidden mx-auto mt-2 max-w-5xl rounded-3xl border border-sakura/30 bg-navyCard/95 p-5 backdrop-blur-xl shadow-2xl">
+      <ul class="flex flex-col gap-3.5 font-mono text-sm">
+        <li><a href="index.html" class="block text-sakura font-bold">01. Home</a></li>
+        <li><a href="about.html" class="block text-slate-300 hover:text-sakura">02. About Me</a></li>
+        <li><a href="academics.html" class="block text-slate-300 hover:text-sakura">03. Academics</a></li>
+        <li><a href="works.html" class="block text-slate-300 hover:text-sakura">04. Projects</a></li>
+        <li><a href="experience.html" class="block text-slate-300 hover:text-sakura">05. Experience</a></li>
+        <li><a href="contact.html" class="block text-slate-300 hover:text-sakura">06. Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="flex-1 relative z-20">
+
+    <!-- 1. HERO SECTION (Matching Reference Layout) -->
+    <section class="mx-auto max-w-6xl px-6 pt-12 pb-16 sm:pt-16 sm:pb-24" data-hci="Visual Hierarchy: F-Pattern Scan">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Column: Intro + Typewriter + CTAs + Social Circles (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-sakura/40 bg-navyCard/90 px-4 py-1.5 font-mono text-xs text-sakuraSoft shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-sakura animate-ping"></span>
+            <span>Open for 2026/2027 Industrial Training (24 Weeks)</span>
+          </div>
+
+          <p class="font-mono text-xs uppercase tracking-[0.25em] text-sakura">
+            FARISYA NUR'AIN BINTI AHMAD FAIS
+          </p>
+
+          <h1 class="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+            <span class="inline-block animate-pulse">🌸</span> Hi, I'm <span class="text-sakura neon-text">FARISYA</span> <span class="inline-block animate-pulse">🌸</span>
+          </h1>
+
+          <div class="mt-2 font-mono text-xl sm:text-2xl font-semibold text-sakuraSoft">
+            I'm a <span id="typed-role" class="text-sakura">Software Developer</span><span class="animate-ping text-sakura">|</span>
+          </div>
+
+          <p class="mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-slate-300">
+            I'm a Bachelor of Computer Science (Software Development) student at <strong class="text-white">UTeM</strong>. Passionate about technology and always willing to learn—through my projects and teamwork, I'm building my skills and growing with every challenge.
+          </p>
+
+          <!-- Action Buttons + Circular Social Badges (Like Reference) -->
+          <div class="mt-8 flex flex-wrap items-center gap-4" data-hci="Fitts's Law: Prominent Primary Targets">
+            <a href="works.html"
+              class="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-sakura to-roseGlow px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-roseGlow/40 transition hover:scale-105">
+              <span>Explore Works</span>
+              <span>&rarr;</span>
+            </a>
+
+            <a href="about.html"
+              class="inline-flex items-center gap-2 rounded-full border border-sakura/50 bg-navyCard/80 px-6 py-3.5 text-sm font-semibold text-sakuraSoft hover:border-sakura hover:text-white transition">
+              <span>About Me</span>
+            </a>
+
+            <!-- Circular Social Links -->
+            <div class="flex items-center gap-2.5 pl-1">
+              <a href="https://www.linkedin.com/in/farisya-nur-ain/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                class="grid h-10 w-10 place-items-center rounded-full border border-sakura/40 bg-navyCard text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M5.2 8.6H2.1V22h3.1V8.6ZM3.65 2A1.8 1.8 0 1 0 3.7 5.6 1.8 1.8 0 0 0 3.65 2ZM22 13.9c0-4-2.1-5.8-4.9-5.8a4.2 4.2 0 0 0-3.8 2.1V8.6h-3.1V22h3.1v-6.6c0-1.7.3-3.4 2.5-3.4s2.2 2 2.2 3.5V22h3.1l.9-8.1Z"/></svg>
+              </a>
+              <a href="https://github.com/farisyanurain" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                class="grid h-10 w-10 place-items-center rounded-full border border-sakura/40 bg-navyCard text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.1v3.2c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg>
+              </a>
+              <a href="https://wa.me/60193769639" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                class="grid h-10 w-10 place-items-center rounded-full border border-sakura/40 bg-navyCard text-sakuraSoft hover:bg-sakura hover:text-white transition">
+                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.3 3.5 5.6 4.8.8.3 1.4.5 1.9.6.8.3 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.5Z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Glowing Aura Portrait (5 cols) -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative animate-float">
+            <!-- Pink Neon Back-Aura -->
+            <div class="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-roseGlow via-sakura to-pink-300 opacity-55 blur-2xl animate-glow" aria-hidden="true"></div>
+            <div class="relative overflow-hidden rounded-[2.2rem] border-2 border-sakura/60 bg-navyCard p-2 shadow-2xl">
+              <img
+                src="public/images/farisya-profile.png"
+                alt="Farisya Nur Ain binti Ahmad Fais"
+                onerror="this.onerror=null; this.src='https://placehold.co/550x680/12192C/FF4D8D?text=Farisya+Nur+Ain';"
+                class="h-auto w-72 sm:w-80 md:w-96 rounded-[1.8rem] object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. GLOWING INFINITE TECH RIBBON -->
+    <div class="relative overflow-hidden bg-gradient-to-r from-roseGlow via-sakura to-pink-600 py-3.5 shadow-lg shadow-sakura/30">
+      <div class="animate-marquee flex items-center gap-10 font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+        <span>✦ HTML5 &amp; Tailwind CSS</span>
+        <span>✦ JavaScript</span>
+        <span>✦ PHP &amp; WordPress</span>
+        <span>✦ Java &amp; C++</span>
+        <span>✦ SQL &amp; MySQL</span>
+        <span>✦ Figma UI/UX</span>
+        <span>✦ Git &amp; GitHub</span>
+        <span>✦ HCI Usability</span>
+        <!-- Loop duplicate -->
+        <span>✦ HTML5 &amp; Tailwind CSS</span>
+        <span>✦ JavaScript</span>
+        <span>✦ PHP &amp; WordPress</span>
+        <span>✦ Java &amp; C++</span>
+        <span>✦ SQL &amp; MySQL</span>
+        <span>✦ Figma UI/UX</span>
+        <span>✦ Git &amp; GitHub</span>
+        <span>✦ HCI Usability</span>
+      </div>
+    </div>
+
+    <!-- 3. OVERVIEW BENTO HIGHLIGHTS -->
+    <section class="mx-auto max-w-6xl px-6 pt-20 pb-4" data-hci="Gestalt Grouping: Balanced Bento Grid">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-sakura">DIRECTORY</span>
+          <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold">
+            🌸 Portfolio <span class="text-sakura neon-text">Overview</span> 🌸
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <!-- 02 · Projects -->
+        <article class="flex flex-col justify-between rounded-3xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 hover:-translate-y-1.5 card-glow">
+          <div>
+            <span class="mb-3 inline-block rounded-full border border-sakura/30 bg-sakura/15 px-3.5 py-1 font-mono text-xs font-semibold text-sakuraSoft">
+              02 · Projects
+            </span>
+            <h3 class="font-display text-xl font-bold text-white">7 Selected Projects</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              UTeM, FYP PSMZA &amp; Freelance UI.
+            </p>
+          </div>
+          <a href="works.html" class="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-sakura hover:text-sakuraSoft transition">
+            <span>Projects</span><span>&rarr;</span>
+          </a>
+        </article>
+
+        <!-- 02 · Works -->
+        <article class="flex flex-col justify-between rounded-3xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 hover:-translate-y-1.5 card-glow">
+          <div>
+            <span class="mb-3 inline-block rounded-full border border-sakura/30 bg-sakura/15 px-3.5 py-1 font-mono text-xs font-semibold text-sakuraSoft">
+              02 · Works
+            </span>
+            <h3 class="font-display text-xl font-bold text-white">6 Selected Projects</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              UTeM, Matriculation &amp; Freelance UI.
+            </p>
+          </div>
+          <a href="works.html" class="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-sakura hover:text-sakuraSoft transition">
+            <span>Gallery</span><span>&rarr;</span>
+          </a>
+        </article>
+
+        <!-- 03 · Experience -->
+        <article class="flex flex-col justify-between rounded-3xl border border-white/10 bg-navyCard/90 p-7 transition duration-300 hover:-translate-y-1.5 card-glow">
+          <div>
+            <span class="mb-3 inline-block rounded-full border border-sakura/30 bg-sakura/15 px-3.5 py-1 font-mono text-xs font-semibold text-sakuraSoft">
+              03 · Experience
+            </span>
+            <h3 class="font-display text-xl font-bold text-white">Jobs, Freelance &amp; Intern</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              Client work, IT practicum &amp; FTMK peer mentoring.
+            </p>
+          </div>
+          <a href="experience.html" class="mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-sakura hover:text-sakuraSoft transition">
+            <span>Experience</span><span>&rarr;</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED SELECTED WORK -->
+    <section class="mx-auto max-w-6xl px-6 pt-16 pb-12">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.25em] text-sakura">FEATURED</span>
+          <h2 class="mt-1 font-display text-3xl sm:text-4xl font-bold">
+            🌸 Selected <span class="text-sakura neon-text">Work</span> 🌸
+          </h2>
+        </div>
+        <a href="works.html"
+          class="inline-flex items-center gap-2 rounded-full border border-sakura/40 bg-navyCard px-5 py-2.5 font-mono text-xs font-semibold text-sakuraSoft hover:border-sakura hover:text-white transition">
+          All Projects &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-7 md:grid-cols-2">
+        <!-- Project 1 -->
+        <article class="group rounded-3xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 hover:-translate-y-1.5 card-glow">
+          <div class="relative mb-5 h-48 overflow-hidden rounded-2xl border border-white/10 bg-midnight">
+            <img
+              src="public/images/WORKSHOP%201/elderlyhome.png"
+              alt="Elderly Home Management System Workshop 1 cover"
+              onerror="this.onerror=null; this.src='https://placehold.co/640x360/12192C/FF4D8D?text=Elderly+Home+System';"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-3 left-3 rounded-full bg-midnight/85 border border-sakura/40 px-3.5 py-1 font-mono text-xs font-semibold text-sakuraSoft backdrop-blur-md">
+              UTeM · Workshop 1
+            </span>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white">Elderly Home Management System</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Built an Elderly Home Management System that turns manual caregiving records into one accurate, easy-to-use digital platform. It improves communication between staff and families and supports better care.
+          </p>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="group rounded-3xl border border-white/10 bg-navyCard/90 p-6 transition duration-300 hover:-translate-y-1.5 card-glow">
+          <div class="relative mb-5 h-48 overflow-hidden rounded-2xl border border-white/10 bg-midnight">
+            <img
+              src="public/images/FYP/SEWAAN%20MPD.png"
+              alt="SPPBT Majlis Perbandaran Dungun"
+              onerror="this.onerror=null; this.src='https://placehold.co/640x360/12192C/FF4D8D?text=SPPBT+Majlis+Perbandaran+Dungun';"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-3 left-3 rounded-full bg-midnight/85 border border-sakura/40 px-3.5 py-1 font-mono text-xs font-semibold text-sakuraSoft backdrop-blur-md">
+              FYP · PSMZA
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-xl font-bold text-white">SPPBT Majlis Perbandaran Dungun</h3>
+            <span class="rounded-full bg-sakura/20 border border-sakura/40 px-3 py-0.5 font-mono text-xs font-semibold text-sakura">
+              Jury’s Choice
+            </span>
+          </div>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Premises &amp; land rental portal built for Majlis Perbandaran Dungun (MPD) to streamline tenant applications and municipal record management.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. NEXT CHAPTER CTA BANNER -->
+    <section class="mx-auto max-w-6xl px-6 pb-20 pt-6">
+      <div class="relative overflow-hidden rounded-3xl border border-sakura/35 bg-gradient-to-br from-navyCard via-navyCard to-sakura/15 p-8 sm:p-12 shadow-2xl">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div class="max-w-2xl">
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-sakura">NEXT CHAPTER</span>
+            <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold text-white">
+              Want to know the person behind the code?
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-300">
+              Discover my journey from Sungai Petani, Kedah to FTMK UTeM, explore my photo archive, and see the technical stack I use to build digital products.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3.5 shrink-0">
+            <a href="about.html"
+              class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sakura to-roseGlow px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-roseGlow/40 transition hover:scale-105">
+              <span>Read My Story</span>
+              <span>&rarr;</span>
+            </a>
+            <a href="contact.html"
+              class="inline-flex items-center gap-2 rounded-full border border-sakura/50 bg-midnight/70 px-6 py-3.5 text-sm font-semibold text-sakuraSoft hover:border-sakura hover:text-white transition">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Quick-Contact Drawer -->
+  <aside class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3" aria-label="Social media and contact links">
+    <div id="quick-contact-panel" hidden
+      class="w-60 rounded-2xl border border-sakura/40 bg-navyCard/95 p-4 shadow-2xl shadow-sakura/20 backdrop-blur-xl">
+      <div class="mb-2.5 pb-2 border-b border-white/10 font-mono text-[10px] uppercase tracking-widest text-sakura">
+        🌸 Quick Connect
+      </div>
+      <div class="flex flex-col gap-1.5 font-mono text-xs">
+        <a href="https://www.linkedin.com/in/farisya-nur-ain/" target="_blank" rel="noopener noreferrer"
+          class="rounded-lg px-2.5 py-2 hover:bg-sakura/15 hover:text-sakura transition flex justify-between">
+          <span>LinkedIn</span><span>&nearr;</span>
+        </a>
+        <a href="https://github.com/farisyanurain" target="_blank" rel="noopener noreferrer"
+          class="rounded-lg px-2.5 py-2 hover:bg-sakura/15 hover:text-sakura transition flex justify-between">
+          <span>GitHub</span><span>&nearr;</span>
+        </a>
+        <a href="https://wa.me/60193769639" target="_blank" rel="noopener noreferrer"
+          class="rounded-lg px-2.5 py-2 hover:bg-sakura/15 hover:text-sakura transition flex justify-between">
+          <span>WhatsApp</span><span>&nearr;</span>
+        </a>
+        <a href="tel:+60193769639"
+          class="rounded-lg px-2.5 py-2 hover:bg-sakura/15 hover:text-sakura transition flex justify-between">
+          <span>Call · 019-3769639</span><span>&rarr;</span>
+        </a>
+        <a href="mailto:farisyanurain69@gmail.com"
+          class="rounded-lg px-2.5 py-2 hover:bg-sakura/15 hover:text-sakura transition flex justify-between">
+          <span>Email</span><span>&rarr;</span>
+        </a>
+      </div>
+    </div>
+
+    <button id="quick-contact-toggle" type="button" aria-expanded="false" aria-controls="quick-contact-panel"
+      aria-haspopup="true" aria-label="Open social media and contact links"
+      class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-3 text-xs font-bold text-white shadow-lg shadow-roseGlow/40 hover:scale-105 transition cursor-pointer">
+      <span>🌸</span>
+      <span id="quick-contact-btn-text">Connect</span>
+    </button>
+  </aside>
+
+  <footer class="relative z-20 border-t border-white/10 bg-navyCard/60 py-7 text-xs text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6">
+      <span class="font-mono">&copy; 2026 Farisya &trade; · UTeM Digital Portfolio</span>
+      <div class="flex flex-wrap gap-5 font-mono">
+        <a href="index.html" class="text-sakura font-semibold">Home</a>
+        <a href="about.html" class="hover:text-sakura transition">About</a>
+        <a href="academics.html" class="hover:text-sakura transition">Academics</a>
+        <a href="works.html" class="hover:text-sakura transition">Projects</a>
+        <a href="experience.html" class="hover:text-sakura transition">Experience</a>
+        <a href="contact.html" class="hover:text-sakura transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
