@@ -53,19 +53,19 @@
                 caption: "🌸 FIG 01 · FARISYA NUR'AIN"
               },
               {
-                src: 'public/images/farisya-2.png',
+                src: 'public/images/psmzaconvo.jpeg',
                 fallback: 'https://placehold.co/600x750/12192C/FF4D8D?text=Farisya+02',
-                caption: '🌸 FIG 02 · CAMPUS & STUDIO'
+                caption: '🌸 FIG 02 · CONVOCATION'
               },
               {
-                src: 'public/images/farisya-3.png',
+                src: 'public/images/deanlist%20sem2.jpeg',
                 fallback: 'https://placehold.co/600x750/12192C/FF4D8D?text=Farisya+03',
-                caption: '🌸 FIG 03 · PROJECT SHOWCASE'
+                caption: "🌸 FIG 03 · DEAN'S AWARD"
               },
               {
-                src: 'public/images/farisya-4.png',
+                src: 'public/images/FYP/ff6264e6-2d41-4d73-9780-da573cbcb14e.jpg',
                 fallback: 'https://placehold.co/600x750/12192C/FF4D8D?text=Farisya+04',
-                caption: '🌸 FIG 04 · SUNGAI PETANI, KEDAH'
+                caption: '🌸 FIG 04 · FINAL-YEAR PROJECT'
               }
             ];
       
