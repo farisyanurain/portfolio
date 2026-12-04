@@ -1,3 +1,4 @@
+
 (function () {
   'use strict';
   const page = window.location.pathname.split('/').pop().toLowerCase();
