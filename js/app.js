@@ -1,9 +1,29 @@
 (function () {
   'use strict';
-  const page = window.location.pathname.split('/').pop().toLowerCase();
+  const routePages = {
+    '/': 'home',
+    '/about': 'about',
+    '/academics': 'academics',
+    '/works': 'works',
+    '/experience': 'experience',
+    '/contact': 'contact'
+  };
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  const page = routePages[pathname] || pathname.replace(/^\/+|\/+$/g, '') || 'home';
+  const resolveAssetPath = (source) => {
+    if (!source.startsWith('public/')) return source;
+    return `/${source.slice('public/'.length)}`;
+  };
+  const onDomReady = (callback) => {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', callback, { once: true });
+    } else {
+      callback();
+    }
+  };
   const initializers = {
-    'about.html': function () {
-      document.addEventListener('DOMContentLoaded', () => {
+    about: function () {
+      onDomReady(() => {
             // 1. Mobile Menu Toggle
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileNav = document.getElementById('mobile-nav');
@@ -81,7 +101,7 @@
                 this.onerror = null;
                 this.src = item.fallback;
               };
-              mainImg.src = item.src;
+              mainImg.src = resolveAssetPath(item.src);
               captionEl.textContent = item.caption;
       
               thumbs.forEach((btn, idx) => {
@@ -149,8 +169,8 @@
             animatePetals();
           });
     },
-    'academics.html': function () {
-      document.addEventListener('DOMContentLoaded', () => {
+    academics: function () {
+      onDomReady(() => {
             // 1. Mobile Menu Toggle
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileNav = document.getElementById('mobile-nav');
@@ -266,8 +286,8 @@
             animatePetals();
           });
     },
-    'contact.html': function () {
-      document.addEventListener('DOMContentLoaded', () => {
+    contact: function () {
+      onDomReady(() => {
             // 1. Mobile Menu Toggle
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileNav = document.getElementById('mobile-nav');
@@ -404,8 +424,8 @@
             animatePetals();
           });
     },
-    'experience.html': function () {
-      document.addEventListener('DOMContentLoaded', () => {
+    experience: function () {
+      onDomReady(() => {
             // 1. Mobile Menu Toggle
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileNav = document.getElementById('mobile-nav');
@@ -485,8 +505,8 @@
             animatePetals();
           });
     },
-    'index.html': function () {
-      document.addEventListener('DOMContentLoaded', () => {
+    home: function () {
+      onDomReady(() => {
             // 1. Mobile Menu Toggle
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileNav = document.getElementById('mobile-nav');
@@ -591,8 +611,8 @@
             animatePetals();
           });
     },
-    'works.html': function () {
-      document.addEventListener('DOMContentLoaded', () => {
+    works: function () {
+      onDomReady(() => {
             // 1. Mobile Menu Toggle
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileNav = document.getElementById('mobile-nav');
@@ -847,7 +867,7 @@
               const image = images[activeImageIndex];
               const hasMultipleImages = images.length > 1;
 
-              caseActiveImg.src = image.src;
+              caseActiveImg.src = resolveAssetPath(image.src);
               caseActiveImg.alt = image.label;
               caseImgCaption.textContent = image.label;
               caseImgCounter.textContent = `${activeImageIndex + 1} / ${images.length}`;
@@ -943,7 +963,7 @@
             const lightboxItems = document.querySelectorAll('[data-lightbox-src]');
             lightboxItems.forEach((btn) => {
               btn.addEventListener('click', () => {
-                lbImg.src = btn.dataset.lightboxSrc;
+                lbImg.src = resolveAssetPath(btn.dataset.lightboxSrc);
                 lbCap.textContent = btn.dataset.lightboxCap || '';
                 lbCounter.textContent = `${Number(btn.dataset.lightboxIndex) + 1} / ${lightboxItems.length}`;
                 lbBackdrop.classList.remove('hidden');

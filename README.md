@@ -1,45 +1,32 @@
 # Farisya Nur'Ain — Digital Portfolio
 
-A personal portfolio website showcasing Farisya's background, academic work, projects, experience, and contact information.
-
-## Pages
-
-- `index.html` — Home and featured work
-- `about.html` — About Farisya
-- `academics.html` — Education and academic highlights
-- `works.html` — Projects and work samples
-- `experience.html` — Work and practical experience
-- `contact.html` — Contact information
-
-## Built with
-
-- HTML
-- Tailwind CSS 4
-- JavaScript
+A personal portfolio built with Next.js App Router, React, and TypeScript. It includes home, about, academics, projects, experience, and contact pages.
 
 ## Run locally
 
-1. Install [Node.js](https://nodejs.org/).
-2. Install project dependencies:
+Install dependencies and start the development server:
 
-   ```sh
-   npm install
-   ```
+```sh
+npm install
+npm run dev
+```
 
-3. Open `index.html` in a browser.
+Open the local URL printed by Next.js (usually `http://localhost:3000`).
 
-## Stylesheet development
-
-The shared Tailwind source is `src/input.css`; the generated stylesheet is `css/styles.css`.
-
-Build the stylesheet:
+Create a production build and run it with:
 
 ```sh
 npm run build
+npm start
 ```
 
-Rebuild automatically while editing:
+## Routes
 
-```sh
-npm run watch
-```
+- `/` — Home
+- `/about` — About
+- `/academics` — Academics
+- `/works` — Projects
+- `/experience` — Experience
+- `/contact` — Contact
+
+Each route in `app/` is a TypeScript React page. Edit the TSX routes for site content. Existing interactions stay in the shared `js/app.js` file. Shared styles are generated from `src/input.css` into `css/styles.css`; `npm run dev` and `npm run build` generate the stylesheet and sync the interaction script into Next's `public/js` assets.

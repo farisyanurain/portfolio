@@ -4,15 +4,26 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./css/styles.css --minify",
-    "watch": "npx @tailwindcss/cli -i ./src/input.css -o ./css/styles.css --watch"
+    "dev": "npm run build:css && node scripts/sync-assets.mjs && next dev",
+    "build": "npm run build:css && node scripts/sync-assets.mjs && next build",
+    "start": "next start",
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./css/styles.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./css/styles.css --watch"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "tailwindcss": "^4.3.5"
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
