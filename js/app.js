@@ -535,31 +535,15 @@
             });
       
             // 3. Typewriter Role Animation
-            const roles = ['Software Developer', 'UI/UX Designer', 'Web Creator', 'Problem Solver'];
+            const role = 'Software Development Student';
             const typedEl = document.getElementById('typed-role');
-            let roleIdx = 0;
             let charIdx = 0;
-            let isDeleting = false;
+            typedEl.textContent = '';
       
             function typeLoop() {
-              const current = roles[roleIdx];
-              if (!isDeleting) {
-                typedEl.textContent = current.substring(0, charIdx + 1);
-                charIdx++;
-                if (charIdx === current.length) {
-                  isDeleting = true;
-                  setTimeout(typeLoop, 1600);
-                  return;
-                }
-              } else {
-                typedEl.textContent = current.substring(0, charIdx - 1);
-                charIdx--;
-                if (charIdx === 0) {
-                  isDeleting = false;
-                  roleIdx = (roleIdx + 1) % roles.length;
-                }
-              }
-              setTimeout(typeLoop, isDeleting ? 55 : 95);
+              typedEl.textContent = role.substring(0, charIdx + 1);
+              charIdx++;
+              if (charIdx < role.length) setTimeout(typeLoop, 95);
             }
             typeLoop();
       
