@@ -1,4 +1,3 @@
-
 (function () {
   'use strict';
   const page = window.location.pathname.split('/').pop().toLowerCase();
@@ -632,8 +631,15 @@
                 title: 'Elderly Home Management System',
                 summary: 'Centralized caregiving platform built to digitize resident health logs, medication schedules, and family visitation updates.',
                 images: [
-                  { src: 'public/images/WORKSHOP%201/elderlyhome.png', label: 'System Cover & Dashboard' }
-                ],
+  {
+    src: 'public/images/WORKSHOP%201/elderlyhome.png',
+    label: 'System Cover & Dashboard'
+  },
+  {
+    src: 'public/images/WORKSHOP%201/elderly.png',
+    label: 'Resident Health Log & Medication Alerts'
+  }
+],
                 stages: {
                   wireframe: {
                     label: '1. Low-Fidelity Wireframe & Workflow',
@@ -657,8 +663,9 @@
                 title: 'SPPBT Majlis Perbandaran Dungun',
                 summary: 'Sistem Penyewaan Tanah & Premis built in collaboration with Majlis Perbandaran Dungun to modernize municipal rental applications.',
                 images: [
-                  { src: 'public/images/FYP/SEWAAN%20MPD.png', label: 'Portal Landing & Rental UI' },
-                  { src: 'public/images/FYP/3230a069-3a6d-48f6-a9d0-f67b93877e64.jpg', label: 'Live System Assessment Demo' }
+                  { src: 'public/images/FYP/SEWAAN%20MPD.png', label: 'SPPBT Rental Portal' },
+                  { src: 'public/images/FYP/mpd1.png', label: 'MPD Project Screenshot 1' },
+                  { src: 'public/images/FYP/mpd2.png', label: 'MPD Project Screenshot 2' }
                 ],
                 stages: {
                   wireframe: {
@@ -803,12 +810,43 @@
             const caseImageWrap = document.getElementById('case-image-wrap');
             const caseActiveImg = document.getElementById('case-active-img');
             const caseThumbs = document.getElementById('case-thumbs');
+            const caseImgPrev = document.getElementById('case-img-prev');
+            const caseImgNext = document.getElementById('case-img-next');
+            const caseImgCaption = document.getElementById('case-img-caption');
+            const caseImgCounter = document.getElementById('case-img-counter');
             const stageLabel = document.getElementById('case-stage-label');
             const stageNotes = document.getElementById('case-stage-notes');
             const stageVisual = document.getElementById('case-stage-visual');
             const stageBtns = document.querySelectorAll('.case-stage-btn');
       
             let activeStudy = null;
+            let activeImageIndex = 0;
+
+            function showCaseImage(index) {
+              const images = activeStudy && activeStudy.images ? activeStudy.images : [];
+              if (!images.length) return;
+
+              activeImageIndex = (index + images.length) % images.length;
+              const image = images[activeImageIndex];
+              const hasMultipleImages = images.length > 1;
+
+              caseActiveImg.src = image.src;
+              caseActiveImg.alt = image.label;
+              caseImgCaption.textContent = image.label;
+              caseImgCounter.textContent = `${activeImageIndex + 1} / ${images.length}`;
+              caseImgPrev.classList.toggle('hidden', !hasMultipleImages);
+              caseImgNext.classList.toggle('hidden', !hasMultipleImages);
+
+              caseThumbs.querySelectorAll('button').forEach((button) => {
+                const isActive = Number(button.dataset.imageIndex) === activeImageIndex;
+                button.className = isActive
+                  ? 'cursor-pointer rounded-full border border-sakura bg-sakura/20 px-3 py-1 font-mono text-[11px] font-bold text-white transition'
+                  : 'cursor-pointer rounded-full border border-white/15 bg-midnight px-3 py-1 font-mono text-[11px] text-slate-300 hover:border-sakura transition';
+              });
+            }
+
+            caseImgPrev.addEventListener('click', () => showCaseImage(activeImageIndex - 1));
+            caseImgNext.addEventListener('click', () => showCaseImage(activeImageIndex + 1));
       
             function renderStage(stageKey) {
               if (!activeStudy) return;
@@ -836,32 +874,21 @@
       
               // Render images if available
               caseThumbs.innerHTML = '';
+              activeImageIndex = 0;
               if (activeStudy.images && activeStudy.images.length > 0) {
                 caseImageWrap.classList.remove('hidden');
-                caseActiveImg.src = activeStudy.images[0].src;
-                caseActiveImg.alt = activeStudy.images[0].label;
       
                 if (activeStudy.images.length > 1) {
                   activeStudy.images.forEach((imgObj, idx) => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = `cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] transition ${
-                      idx === 0
-                        ? 'border-sakura bg-sakura/20 text-white font-bold'
-                        : 'border-white/15 bg-midnight text-slate-300 hover:border-sakura'
-                    }`;
+                    btn.dataset.imageIndex = idx;
                     btn.textContent = imgObj.label;
-                    btn.addEventListener('click', () => {
-                      caseActiveImg.src = imgObj.src;
-                      caseActiveImg.alt = imgObj.label;
-                      caseThumbs.querySelectorAll('button').forEach((b) => {
-                        b.className = 'cursor-pointer rounded-full border border-white/15 bg-midnight px-3 py-1 font-mono text-[11px] text-slate-300 hover:border-sakura transition';
-                      });
-                      btn.className = 'cursor-pointer rounded-full border border-sakura bg-sakura/20 px-3 py-1 font-mono text-[11px] font-bold text-white transition';
-                    });
+                    btn.addEventListener('click', () => showCaseImage(idx));
                     caseThumbs.appendChild(btn);
                   });
                 }
+                showCaseImage(0);
               } else {
                 caseImageWrap.classList.add('hidden');
               }
