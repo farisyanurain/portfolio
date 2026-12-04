@@ -633,7 +633,7 @@
                 images: [
   {
     src: 'public/images/WORKSHOP%201/elderlyhome.png',
-    label: 'System Cover & Dashboard'
+    label: ''
   },
   {
     src: 'public/images/WORKSHOP%201/elderly.png',
@@ -647,14 +647,20 @@
                     visual: 'Role-based sitemap separating Caregiver Shift Logs, Admin Inventory, and Family Portal.'
                   },
                   hifi: {
-                    label: '2. High-Fidelity Interface',
-                    notes: 'Designed high-contrast status badges for medication alerts and quick one-click resident vital entries.',
-                    visual: 'Responsive PHP & MySQL dashboard with clear visual priority for urgent care reminders.'
+                    label: '2. Low Fidelity Interface',
+                    notes: 'Built a clear caregiving interface for staff to manage resident profiles, record health updates, and check medication schedules.',
+                    visual: 'C++ application connected to XAMPP/MySQL for organized resident and care records.'
                   },
                   metrics: {
                     label: '3. Workshop 1 Outcomes',
-                    notes: 'Demonstrated end-to-end CRUD records, resident profile tracking, and streamlined family reporting.',
-                    visual: 'Reduced simulated daily record lookup time from manual binder searches to under 5 seconds.'
+                    notes: 'The project brings essential care information into one place, helping caregivers update records and share visitation information with families.',
+                    visual: [
+                      'Resident profiles and care records',
+                      'Health logs and medication schedule tracking',
+                      'Caregiver shift logs and updates',
+                      'Family visitation information',
+                      'Demonstrated create, view, update, and delete record workflows'
+                    ]
                   }
                 }
               },
@@ -664,8 +670,8 @@
                 summary: 'Sistem Penyewaan Tanah & Premis built in collaboration with Majlis Perbandaran Dungun to modernize municipal rental applications.',
                 images: [
                   { src: 'public/images/FYP/SEWAAN%20MPD.png', label: 'SPPBT Rental Portal' },
-                  { src: 'public/images/FYP/mpd1.png', label: 'MPD Project Screenshot 1' },
-                  { src: 'public/images/FYP/mpd2.png', label: 'MPD Project Screenshot 2' }
+                  { src: 'public/images/FYP/mpd1.png'  },
+                  { src: 'public/images/FYP/mpd2.png' }
                 ],
                 stages: {
                   wireframe: {
@@ -680,31 +686,43 @@
                   },
                   metrics: {
                     label: '3. Exhibition & Jury Recognition',
-                    notes: 'Awarded Projek Pilihan Juri (Kolaborasi) at JTMK PSMZA for real-world industry readiness and usability.',
-                    visual: 'Winner of Jury’s Choice Collaboration Award at PSMZA FYP Exhibition.'
+                    notes: 'The portal moves rental applications online and gives the public and MPD staff a shared process for submitting, reviewing, and tracking requests.',
+                    visual: [
+                      'Browse available municipal premises and land lots',
+                      'Submit rental applications and supporting documents online',
+                      'MPD staff review applications and update decisions',
+                      'Track application progress through the portal',
+                      'Received the Jury’s Choice Collaboration Award at the PSMZA FYP Exhibition'
+                    ]
                   }
                 }
               },
               'utem-campus-nav': {
-                category: 'UTeM · HCI & Mobile UI (2025)',
-                title: 'UTeM Smart Campus Wayfinder',
-                summary: 'Mobile campus navigation and shuttle ETA prototype designed to help new FTMK students locate lecture halls and labs quickly.',
+                category: 'Workshop 2 · UTeM FTMK (2026)',
+                title: 'KitchenSync',
+                summary: 'KitchenSync is an AI-powered web platform for small food and beverage businesses. It sends customer orders from the front counter to the kitchen in real time and updates ingredient stock automatically. It also suggests what to restock and tracks expiry dates, so businesses waste less food and save money.',
                 images: [],
                 stages: {
                   wireframe: {
-                    label: '1. User Journey & Low-Fi Wireframes',
-                    notes: 'Conducted quick hallway interviews with first-year students struggling to find labs across FTMK blocks.',
-                    visual: '3-tap destination search wireframe with indoor floor-level landmarks.'
+                    label: '',
+                    notes: 'Small food businesses often have no link between the front counter and the kitchen. Orders get delayed, stock runs out or expires, and food is wasted.',
+                    visual: 'Staff lose time and money because ordering, stock, and waste are handled separately.'
                   },
                   hifi: {
-                    label: '2. High-Fi Figma Prototype',
-                    notes: 'Applied Fitts’s Law for thumb-friendly bottom navigation and live shuttle countdown cards.',
-                    visual: 'Interactive Figma prototype with color-coded faculty zones and walking time estimates.'
+                    label: '',
+                    notes: 'KitchenSync is an AI-powered web platform that sends orders to the kitchen in real time and updates ingredient stock automatically.',
+                    visual: 'Each order moves from Confirmed to Preparing to Ready, and the kitchen can mark every dish as done.'
                   },
                   metrics: {
-                    label: '3. SUS Usability Evaluation',
-                    notes: 'Tested with 12 UTeM peers using System Usability Scale (SUS) tasks.',
-                    visual: 'Achieved an 88.5 SUS score with 100% task completion rate.'
+                    label: '',
+                    notes: '',
+                    visual: [
+                      'Real-time order management for the counter and kitchen',
+                      'Receipt scanning to update inventory',
+                      'AI restock suggestions based on past usage',
+                      'Expiry tracking and waste records',
+                      'Four roles: Platform Administrator, Company Owner, Employee, and Customer'
+                    ]
                   }
                 }
               },
@@ -809,7 +827,6 @@
             const caseSummary = document.getElementById('case-summary');
             const caseImageWrap = document.getElementById('case-image-wrap');
             const caseActiveImg = document.getElementById('case-active-img');
-            const caseThumbs = document.getElementById('case-thumbs');
             const caseImgPrev = document.getElementById('case-img-prev');
             const caseImgNext = document.getElementById('case-img-next');
             const caseImgCaption = document.getElementById('case-img-caption');
@@ -836,13 +853,6 @@
               caseImgCounter.textContent = `${activeImageIndex + 1} / ${images.length}`;
               caseImgPrev.classList.toggle('hidden', !hasMultipleImages);
               caseImgNext.classList.toggle('hidden', !hasMultipleImages);
-
-              caseThumbs.querySelectorAll('button').forEach((button) => {
-                const isActive = Number(button.dataset.imageIndex) === activeImageIndex;
-                button.className = isActive
-                  ? 'cursor-pointer rounded-full border border-sakura bg-sakura/20 px-3 py-1 font-mono text-[11px] font-bold text-white transition'
-                  : 'cursor-pointer rounded-full border border-white/15 bg-midnight px-3 py-1 font-mono text-[11px] text-slate-300 hover:border-sakura transition';
-              });
             }
 
             caseImgPrev.addEventListener('click', () => showCaseImage(activeImageIndex - 1));
@@ -853,7 +863,18 @@
               const data = activeStudy.stages[stageKey];
               stageLabel.textContent = data.label;
               stageNotes.textContent = data.notes;
-              stageVisual.textContent = data.visual;
+              if (Array.isArray(data.visual)) {
+                const list = document.createElement('ul');
+                list.className = 'list-disc space-y-1 pl-5';
+                data.visual.forEach((item) => {
+                  const listItem = document.createElement('li');
+                  listItem.textContent = item;
+                  list.appendChild(listItem);
+                });
+                stageVisual.replaceChildren(list);
+              } else {
+                stageVisual.textContent = data.visual;
+              }
       
               stageBtns.forEach((btn) => {
                 if (btn.dataset.stage === stageKey) {
@@ -873,21 +894,9 @@
               caseSummary.textContent = activeStudy.summary;
       
               // Render images if available
-              caseThumbs.innerHTML = '';
               activeImageIndex = 0;
               if (activeStudy.images && activeStudy.images.length > 0) {
                 caseImageWrap.classList.remove('hidden');
-      
-                if (activeStudy.images.length > 1) {
-                  activeStudy.images.forEach((imgObj, idx) => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.dataset.imageIndex = idx;
-                    btn.textContent = imgObj.label;
-                    btn.addEventListener('click', () => showCaseImage(idx));
-                    caseThumbs.appendChild(btn);
-                  });
-                }
                 showCaseImage(0);
               } else {
                 caseImageWrap.classList.add('hidden');
@@ -922,6 +931,7 @@
             const lbBackdrop = document.getElementById('lightbox-backdrop');
             const lbImg = document.getElementById('lightbox-img');
             const lbCap = document.getElementById('lightbox-caption');
+            const lbCounter = document.getElementById('lightbox-counter');
             const lbClose = document.getElementById('lightbox-close');
       
             function closeLightbox() {
@@ -930,10 +940,12 @@
               lbBackdrop.setAttribute('aria-hidden', 'true');
             }
       
-            document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+            const lightboxItems = document.querySelectorAll('[data-lightbox-src]');
+            lightboxItems.forEach((btn) => {
               btn.addEventListener('click', () => {
                 lbImg.src = btn.dataset.lightboxSrc;
                 lbCap.textContent = btn.dataset.lightboxCap || '';
+                lbCounter.textContent = `${Number(btn.dataset.lightboxIndex) + 1} / ${lightboxItems.length}`;
                 lbBackdrop.classList.remove('hidden');
                 lbBackdrop.classList.add('flex');
                 lbBackdrop.setAttribute('aria-hidden', 'false');
