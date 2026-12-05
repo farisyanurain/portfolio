@@ -321,62 +321,72 @@
               });
             });
       
-            // 3. Topic Pill Selector
-            const topicPills = document.querySelectorAll('.topic-pill');
-            const topicInput = document.getElementById('inquiry-topic');
-      
-            topicPills.forEach((pill) => {
-              pill.addEventListener('click', () => {
-                topicInput.value = pill.dataset.topic;
-                topicPills.forEach((p) => {
-                  p.className = 'topic-pill cursor-pointer rounded-full border border-sakura/40 bg-midnight px-4 py-1.5 font-mono text-xs text-sakuraSoft hover:border-sakura hover:text-white transition';
-                });
-                pill.className = 'topic-pill cursor-pointer rounded-full bg-gradient-to-r from-sakura to-roseGlow px-4 py-1.5 font-mono text-xs font-bold text-white shadow shadow-roseGlow/30 transition';
-              });
-            });
-      
-            // 4. Form Validation & Mailto Builder
+            // 3. Contact Form Submission
             const form = document.getElementById('portfolio-contact-form');
             const errorBox = document.getElementById('form-error');
             const successBox = document.getElementById('form-success');
             const successText = document.getElementById('form-success-text');
-            const mailtoBtn = document.getElementById('mailto-launch-btn');
-            const resetBtn = document.getElementById('reset-form-btn');
-      
-            form.addEventListener('submit', (e) => {
+            const submitBtn = form.querySelector('button[type="submit"]');
+
+            form.addEventListener('submit', async (e) => {
               e.preventDefault();
               const name = document.getElementById('sender-name').value.trim();
               const email = document.getElementById('sender-email').value.trim();
-              const org = document.getElementById('sender-org').value.trim();
+              const organization = document.getElementById('sender-org').value.trim();
               const message = document.getElementById('sender-message').value.trim();
-              const topic = topicInput.value;
-      
               const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      
+
               if (!name || !emailValid || !message) {
+                errorBox.textContent = 'Please enter your name, a valid email address, and a message.';
                 errorBox.classList.remove('hidden');
                 successBox.classList.add('hidden');
                 return;
               }
-      
+
               errorBox.classList.add('hidden');
-              const subject = encodeURIComponent(`[Portfolio · ${topic}] From ${name}${org ? ` (${org})` : ''}`);
-              const body = encodeURIComponent(
-                `Hi Farisya,\n\nName: ${name}\nEmail: ${email}\nOrganization: ${org || 'N/A'}\nTopic: ${topic}\n\nMessage:\n${message}`
-              );
-      
-              mailtoBtn.href = `mailto:farisyanurain69@gmail.com?subject=${subject}&body=${body}`;
-              successText.textContent = `Thanks, ${name}! Your "${topic}" message is prepared. Click below to send via your email app or reach out on WhatsApp.`;
-              successBox.classList.remove('hidden');
-            });
-      
-            resetBtn.addEventListener('click', () => {
-              form.reset();
               successBox.classList.add('hidden');
-              errorBox.classList.add('hidden');
+              submitBtn.disabled = true;
+              submitBtn.setAttribute('aria-busy', 'true');
+              submitBtn.querySelector('span').textContent = 'Sending...';
+
+              try {
+                const response = await fetch('https://formsubmit.co/ajax/farisyanurain69@gmail.com', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json'
+                  },
+                  body: JSON.stringify({
+                    name,
+                    email,
+                    _replyto: email,
+                    organization: organization || 'N/A',
+                    message,
+                    _subject: `New portfolio message from ${name}`,
+                    _template: 'table',
+                    _url: window.location.href,
+                    _honey: form.elements._honey.value
+                  })
+                });
+                const result = await response.json();
+                if (!response.ok || result.success === false || result.success === 'false') {
+                  throw new Error(result.message || `Email service returned status ${response.status}.`);
+                }
+
+                successText.textContent = `Thank you for reaching out, ${name}. Your message has been sent. I will reply as soon as I can.`;
+                successBox.classList.remove('hidden');
+                form.reset();
+              } catch (error) {
+                console.error('Contact form delivery failed:', error);
+                errorBox.textContent = 'Sorry, the message could not be sent. Please try again or email me directly.';
+                errorBox.classList.remove('hidden');
+              } finally {
+                submitBtn.disabled = false;
+                submitBtn.removeAttribute('aria-busy');
+                submitBtn.querySelector('span').textContent = 'Send Message';
+              }
             });
-      
-            // 5. Falling Sakura Petals Canvas
+            // 3. Falling Sakura Petals Canvas
             const canvas = document.getElementById('sakura-canvas');
             const ctx = canvas.getContext('2d');
             let petals = [];
